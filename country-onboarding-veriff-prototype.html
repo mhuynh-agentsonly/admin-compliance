@@ -505,7 +505,10 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .tcard .eg{background:transparent!important}
 /* one switch, two fields */
 .tcard.vid .vfld{margin-top:14px}
-.tcard.vid .fl{font-size:14px;font-weight:500;color:var(--ink);margin:0 0 6px}
+/* typography = Figma 25607:7546: titles Text sm/Bold Gray/700, the rest Text sm/Regular Gray/900 */
+.tcard.vid .k,.tcard.vid .fl{font-size:14px;line-height:20px;font-weight:700;color:#344054}
+.tcard.vid .fl{margin:0 0 8px}
+.tcard.vid .ds,.tcard.vid .egl,.tcard.vid .eg li{font-size:14px;line-height:20px;font-weight:400;color:#101828}
 .tcard.vid .vfld .row2 .emsg2{visibility:hidden}
 .tcard.vid .vfld.err .emsg2{visibility:visible}
 .tcard.vid .vfld.err textarea{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,45,32,.12)}
