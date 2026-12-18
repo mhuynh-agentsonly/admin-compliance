@@ -369,6 +369,15 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .vs-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
 .vs-next{background:#b3e7dc;color:#fff;border-radius:7px;font-size:11.5px;font-weight:600;padding:7px 18px}
 .vtag{position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}
+.vfail{background:#858c97;min-height:420px;display:flex;align-items:center;justify-content:center;padding:30px}
+.vmodal{background:#fff;border-radius:14px;width:360px;padding:24px 26px 18px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.vmodal .vlogo{display:flex;font-size:22px}
+.vwarn{width:30px;height:30px;border-radius:50%;background:#fef0c7;color:#dc6803;font-weight:700;margin:10px auto 8px;display:flex;align-items:center;justify-content:center;font-size:14px}
+.vmodal h4{margin:0 0 6px;font-size:16px;font-weight:600}
+.vmodal p{margin:0 0 14px;font-size:11.5px;color:var(--ink2);line-height:1.5}
+.vretry{display:inline-block;background:linear-gradient(90deg,#00866e,#1e5aa8);color:#fff;border-radius:99px;font-size:11.5px;font-weight:600;padding:7px 16px;margin-bottom:12px}
+.vmodal .vhelp{font-size:10.5px;margin-bottom:10px}
+.vmodal .vpow{font-size:10.5px;color:var(--muted);margin:0}
 /* ===== Prototype menu (same look as the other prototypes) — prototype-only ==== */
 #pp-proto{position:fixed;right:16px;bottom:16px;z-index:500;font-family:inherit}
 #pp-proto .pbtn{display:inline-flex;align-items:center;gap:6px;background:#111827;color:#fff;border:none;border-radius:999px;padding:7px 12px;font-size:12.5px;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(16,24,40,.2)}
@@ -573,7 +582,7 @@ const STEPS = ['Personal Info','Verification','Consent & Declaration','Preview']
 /* The two new settings. Limits copy the existing fields (150 instruction, 500 long text) — pending PO. */
 const VCARDS = [
   {key:'veriff', title:'Veriff – Onboarding instructions', limit:150,
-   desc:'Write the instruction that replaces the first point (“Prepare a valid government-issued photo ID”) on the agent’s “Verify your ID” screen.',
+   desc:'Write the instruction agents see on the “Verify your ID” screen (it replaces the first point, “Prepare a valid government-issued photo ID”) and in the “Verification Unsuccessful” message when their document can’t be verified.',
    eg:['Egypt → Only a passport or driver’s license is accepted. National IDs and other documents won’t work.'],
    ph:'Enter the instruction agents will see', req:'Instruction is a required field'},
   {key:'email', title:'Referral email – Identity verification', limit:1000,
@@ -785,7 +794,10 @@ function previewHTML(){
     <p class="pvlead">Agents in ${esc(S.country)} see your custom text instead of the default.</p>
     ${vOn?`<div class="pvsub" style="margin-top:0">“Verify your ID” screen in the Agent Portal (view only)</div>
     <p class="pvlead">Your instruction replaces the first point.</p>
-    ${veriffScreen(S.txt.veriff)}`:''}
+    ${veriffScreen(S.txt.veriff)}
+    <div class="pvsub">“Verification Unsuccessful” message in the Agent Portal (view only)</div>
+    <p class="pvlead">Your instruction is added after the default message when the agent’s document can’t be verified.</p>
+    ${veriffFail(S.txt.veriff)}`:''}
     ${eOn?`<div class="pvsub">Referral invitation email</div>
     <p class="pvlead">Your text replaces the default “Before you get started” paragraph.</p>
     <div class="mail">
@@ -832,6 +844,16 @@ function veriffScreen(first){
           <div class="vs-start">Start ID Verification</div></div>
         <div class="vs-foot"><span class="vs-next">Next</span></div></div>
     </div></div></div>`;
+}
+
+function veriffFail(extra){
+  return `<div class="vframe" aria-label="Agent Portal preview, view only"><span class="vtag">View only</span><div class="vfail">
+    <div class="vmodal"><div class="vlogo" style="justify-content:center">veriff <i></i></div><div class="vwarn">!</div>
+      <h4>Verification Unsuccessful</h4>
+      <p>We couldn’t complete identity verification. This may be due to image quality or document issues. ${esc(extra)}</p>
+      <span class="vretry">Retry Verification</span>
+      <p class="vhelp">Need help? Contact <u>recruitment@agentsonly.com</u></p>
+      <p class="vpow">Powered by <b>veriff</b></p></div></div></div>`;
 }
 
 /* ===== Modes: create (Add Country), view, edit =========================== */
