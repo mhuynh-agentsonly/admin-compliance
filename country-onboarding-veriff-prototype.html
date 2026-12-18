@@ -235,8 +235,7 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .tcard{background:var(--card);border-radius:8px;padding:15px 16px 13px;margin-bottom:16px;max-width:660px}
 .tcard .th{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .tcard .k{font-size:13px;font-weight:700;color:var(--ink)}
-/* Off = collapsed, title greyed — same as the Government ID card when it is off */
-.tcard.off .k{color:var(--muted)}
+/* Off = collapsed; the title stays dark so an off setting doesn't read as disabled */
 .tcard .bd{margin-top:8px}
 .tcard.off .bd{display:none}
 .tcard .ds{font-size:13px;color:var(--ink2);margin:0 0 8px}
@@ -471,13 +470,13 @@ const STEPS = ['Personal Info','Verification','Consent & Declaration','Preview']
 /* The two new settings. Limits copy the existing fields (150 instruction, 500 long text) — pending PO. */
 const VCARDS = [
   {key:'veriff', title:'Veriff – Onboarding instructions', limit:150,
-   desc:'Write an extra instruction that agents will see on the “Verify your ID” screen before they start identity verification.',
+   desc:'Write the instruction that replaces the first point (“Prepare a valid government-issued photo ID”) on the agent’s “Verify your ID” screen.',
    eg:['Egypt → Only a passport or driver’s license is accepted. National IDs and other documents won’t work.'],
    ph:'Enter the instruction agents will see', req:'Instruction is a required field'},
-  {key:'email', title:'Referral email – Accepted documents', limit:500,
-   desc:'Write the text for the “Accepted documents” section of the referral invitation email sent to agents in this country.',
-   eg:['Egypt → For agents in Egypt, we can only accept a passport or driver’s license…'],
-   ph:'Enter the Accepted documents text', req:'Accepted documents text is a required field'}
+  {key:'email', title:'Referral email – Identity verification', limit:1000,
+   desc:'Write the identity verification text for the referral invitation email sent to agents in this country. It replaces the whole “Before you get started” paragraph.',
+   eg:['Egypt → Before you get started: … have your physical passport or driver’s license ready … Accepted documents: For agents in Egypt, we can only accept…'],
+   ph:'Enter the identity verification text', req:'Identity verification text is a required field'}
 ];
 const DCARDS = [
   {key:'gov', title:'Government ID', limit:DOC_LIMIT,
@@ -491,7 +490,7 @@ const DCARDS = [
 ];
 
 const EG_VERIFF = 'Only a passport or driver’s license is accepted. National IDs and other documents won’t work.';
-const EG_EMAIL = 'For agents in Egypt, we can only accept a passport or driver’s license for identity verification. National IDs and other documents won’t work. Use your phone to take a live photo of your actual passport or driver’s license—digital copies, such as scans, screenshots, or saved photos, won’t be accepted.';
+const EG_EMAIL = 'Before you get started: Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have your physical passport or driver’s license ready. You’ll be guided through this step automatically when you sign up.\n\nAccepted documents: For agents in Egypt, we can only accept a passport or driver’s license for identity verification. National IDs and other documents won’t work. Use your phone to take a live photo of your actual passport or driver’s license—digital copies, such as scans, screenshots, or saved photos, won’t be accepted.';
 
 const EGYPT = {
   country:'Egypt', flag:'🇪🇬',
@@ -562,7 +561,7 @@ function cardHTML(c){
       <p class="ds">${c.desc}</p>
       <p class="egl">Examples:</p>
       <div class="eg"><ul>${c.eg.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
-      <textarea rows="${c.limit>150?4:2}" placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text">${esc(v)}</textarea>
+      <textarea rows="${c.limit>150?8:2}" placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text">${esc(v)}</textarea>
       <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
     </div></div>`;
 }
@@ -706,16 +705,19 @@ function previewHTML(){
 
     <div class="rule"></div>
     <h3 class="pvh">Referral email <span class="tag ${eOn?'cu':'df'}">${eOn?'Customized':'Default'}</span></h3>
-    <p class="pvlead">${eOn?'Your text is added as the “Accepted documents” section of the referral invitation email.':'Agents get the default referral invitation email, with no Accepted documents section.'}</p>
+    <p class="pvlead">${eOn?'Your text replaces the default “Before you get started” paragraph of the referral invitation email.':'Agents get the default referral invitation email.'}</p>
     <div class="mail">
       <p class="mh">You’ve been invited!</p>
       <p class="fade">Hey Salma, your friend {Parent name} just invited you to Agents Only and will be your referrer. …</p>
-      <p><b>Before you get started:</b> Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have a government-issued ID ready. You’ll be guided through this step automatically when you sign up.</p>
-      ${eOn?`<p class="hl"><b>Accepted documents:</b> ${esc(S.txt.email)}</p>`:''}
+      ${eOn?`<div class="hl">${mailParas(S.txt.email)}</div>`:`<p><b>Before you get started:</b> Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have a government-issued ID ready. You’ll be guided through this step automatically when you sign up.</p>`}
       <p class="fade"><b class="fade">How to get started:</b> …</p>
     </div>
   `;
 }
+
+/* Admin text → email paragraphs; a short lead-in ending in a colon is shown bold, like the email template. */
+function mailParas(t){ return t.split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{ const m=x.match(/^([^:\n]{1,40}:)([\s\S]*)$/);
+  return `<p>${m?`<b>${esc(m[1])}</b>${esc(m[2])}`:esc(x)}</p>`; }).join('').replace(/\n/g,'<br>'); }
 
 /* ===== Scenarios ========================================================= */
 function scenario(key){
