@@ -962,10 +962,9 @@ function veriffFail(extra){
 /* ===== Modes: create (Add Country), view, edit =========================== */
 let MODE='create', SCN='eg', SAVED=null;
 const TODAY='2026/12/18';
-function swLocked(key){ return MODE==='view' || (MODE==='edit' && (key==='veriff'||key==='email')); }
+function swLocked(key){ return MODE==='view'; }
 function lockTip(key){
-  if(MODE!=='edit' || !(key==='veriff'||key==='email')) return '';
-  return ` data-tip="${S.on[key]?'This setting can’t be turned off in Edit mode. You can still edit the text.':'This setting wasn’t turned on during setup and can’t be added in Edit mode.'}"`;
+  return ''; // Veriff switches can be turned on/off in Edit mode (Mai, 18 Dec)
 }
 function load(p, key){
   S={...clone(p), step:1, idTouched:p.ids.map(()=>false), touched:{}, repTouched:{}};
