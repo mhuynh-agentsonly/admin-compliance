@@ -881,8 +881,9 @@ function toggle(key){
   if(S.on[key]) setTimeout(()=>document.querySelector('#card-'+key+' textarea').focus(),0); }
 /* long text field: grows with the text up to 200px, then scrolls; the corner handle can still drag it taller */
 const TA_MAX=200;
-/* short (150) fields = Figma Input field: one line when empty, grow with the text, no max height, no handle */
-function fitTA(el){ if(el.hasAttribute('data-fit')){ if(!el.offsetParent) return; el.style.height='auto'; el.style.height=(el.scrollHeight+2)+'px'; return; }
+/* short (150) fields = Figma Input field (Government ID / Police Clearance): one line when empty, grow with the text up to 3 lines, then scroll; no handle */
+const FIT_MAX=83;
+function fitTA(el){ if(el.hasAttribute('data-fit')){ if(!el.offsetParent) return; el.style.height='auto'; const h=el.scrollHeight+2; el.style.height=Math.min(h,FIT_MAX)+'px'; el.style.overflowY=h>FIT_MAX?'auto':'hidden'; return; }
   if(!el.hasAttribute('data-grow')||el.dataset.user||!el.offsetParent) return;
   el.style.height='auto'; el.style.height=Math.min(el.scrollHeight+2,TA_MAX)+'px'; el.dataset.h=el.offsetHeight; }
 document.addEventListener('mouseup',e=>{ const el=e.target; if(el.matches&&el.matches('textarea[data-grow]')&&el.dataset.h&&Math.abs(el.offsetHeight-el.dataset.h)>2) el.dataset.user=1; });
