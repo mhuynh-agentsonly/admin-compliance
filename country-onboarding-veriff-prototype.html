@@ -411,6 +411,8 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 #pp-proto .h{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9CA3AF;padding:8px 10px 4px}
 #pp-proto .menu button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:none;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13.5px;color:#111827;cursor:pointer;text-align:left}
 #pp-proto .menu button:hover{background:#F3F4F6}
+#pp-proto .sep{height:1px;background:#E5E7EB;margin:6px 4px}
+#pp-proto #s-reset{color:#B42318}
 #pp-proto .tg{margin-left:auto;width:28px;height:16px;border-radius:99px;background:#D1D5DB;position:relative;flex:none}
 #pp-proto .tg::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:99px;background:#fff;transition:left .15s}
 #pp-proto .on .tg{background:#007460}
@@ -514,8 +516,8 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .xbox{margin-top:16px;display:flex;flex-direction:column;gap:40px}
 .xrow{display:flex;flex-direction:column;gap:16px}
 .xl{font-size:16px;line-height:24px;font-weight:500;color:#101828}
-.xq p{margin:0}.xq p+p{margin-top:20px}
-.xq{background:#fff;border-left:2px solid #444ce7;padding:8px 8px 8px 12px;font-size:14px;line-height:20px;font-weight:500;color:#101828}
+.xq p{margin:0}.xq p+p{margin-top:8px}.xq b{font-weight:700}
+.xq{border-left:2px solid #444ce7;padding:8px 8px 8px 12px;font-size:14px;line-height:20px;font-weight:400;color:#101828}
 .tcard .row2{justify-content:space-between;text-align:left}
 .tcard .emsg2{font-size:14px;line-height:20px;color:#f04438;text-align:left}
 
@@ -706,6 +708,8 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
   <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('create')">Add Country › Step 2</button>
   <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('view')">View Egypt (Preview)</button>
   <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('edit')">Edit Egypt › Step 2</button>
+  <div class="sep"></div>
+  <button type="button" role="menuitem" id="s-reset" onclick="event.stopPropagation();resetProto()">Reset prototype</button>
 </div><button type="button" class="pbtn" onclick="event.stopPropagation();document.getElementById('pp-proto').classList.toggle('open')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Prototype</button></div>
 <script>
 /* ---------------------------------------------------------------------------
@@ -821,7 +825,7 @@ const VID = {title:'Custom ID document guidance',
   desc:'Replace the default text about ID documents in the Agent Portal and in the referral invitation email. Both texts are required when this is on.'};
 const EMAIL_EG = `<div class="xex"><button type="button" class="exp" onclick="this.classList.toggle('open');this.nextElementSibling.hidden=!this.classList.contains('open')">Referral email example <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="xbox" hidden>
-    <div class="xrow"><div class="xl">Egypt:</div><div class="xq"><p>Before you get started: Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have your physical passport or driver’s license ready. You’ll be guided through this step automatically when you sign up.</p><p>Accepted documents: For agents in Egypt, we can only accept a passport or driver’s license for identity verification. National IDs and other documents won’t work. Use your phone to take a live photo of your actual passport or driver’s license—digital copies, such as scans, screenshots, or saved photos, won’t be accepted.</p></div></div>
+    <div class="xrow"><div class="xl">Egypt:</div><div class="xq"><p><b>Before you get started:</b> Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have your physical passport or driver’s license ready. You’ll be guided through this step automatically when you sign up.</p><p><b>Accepted documents:</b> For agents in Egypt, we can only accept a passport or driver’s license for identity verification. National IDs and other documents won’t work. Use your phone to take a live photo of your actual passport or driver’s license—digital copies, such as scans, screenshots, or saved photos, won’t be accepted.</p></div></div>
   </div></div>`;
 function vFieldBad(c){ const v=S.txt[c.key]||''; return S.on[c.key] && (v.length>c.limit || (v.trim()===''&&S.touched[c.key])); }
 function vFieldHTML(c){
@@ -1153,6 +1157,13 @@ function fillAll(){
   FILL=!FILL; document.getElementById('s-fill').classList.toggle('on',FILL);
   document.getElementById('pp-proto').classList.remove('open');
   if(inEditableWizard() && MODE==='create'){ const y=window.scrollY; applySteps(FILL ? PRESETS.eg : PRESETS.new,[1,2,3]); window.scrollTo(0,y); }
+}
+/* back to the start: Egypt not set up, fill off, country list */
+function resetProto(){
+  FILL=false; document.getElementById('s-fill').classList.remove('on');
+  MODE='create'; S=null; maxStep=1;
+  document.getElementById('exitModal').hidden=true; document.getElementById('mailModal').hidden=true;
+  scenario('new'); openList();
 }
 scenario('new');
 </script>
