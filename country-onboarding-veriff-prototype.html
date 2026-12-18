@@ -511,9 +511,10 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .tcard.vid .vdiv{border:0;border-top:1px solid #eaecf0;margin:20px 0 4px}
 /* Referral email example = Figma "Referral email example" (same as Criminal History Declaration example) */
 .xex{margin-top:12px}
-.xbox{margin-top:16px;background:#f9fafb;border-radius:10px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:40px}
+.xbox{margin-top:16px;display:flex;flex-direction:column;gap:40px}
 .xrow{display:flex;flex-direction:column;gap:16px}
 .xl{font-size:16px;line-height:24px;font-weight:500;color:#101828}
+.xq p{margin:0}.xq p+p{margin-top:20px}
 .xq{background:#fff;border-left:2px solid #444ce7;padding:8px 8px 8px 12px;font-size:14px;line-height:20px;font-weight:500;color:#101828}
 .tcard .row2{justify-content:space-between;text-align:left}
 .tcard .emsg2{font-size:14px;line-height:20px;color:#f04438;text-align:left}
@@ -820,8 +821,7 @@ const VID = {title:'Custom ID document guidance',
   desc:'Replace the default text about ID documents in the Agent Portal and in the referral invitation email. Both texts are required when this is on.'};
 const EMAIL_EG = `<div class="xex"><button type="button" class="exp" onclick="this.classList.toggle('open');this.nextElementSibling.hidden=!this.classList.contains('open')">Referral email example <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
   <div class="xbox" hidden>
-    <div class="xrow"><div class="xl">Before you get started:</div><div class="xq">Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have your physical passport or driver’s license ready. You’ll be guided through this step automatically when you sign up.</div></div>
-    <div class="xrow"><div class="xl">Accepted documents:</div><div class="xq">For agents in Egypt, we can only accept a passport or driver’s license for identity verification. National IDs and other documents won’t work. Use your phone to take a live photo of your actual passport or driver’s license—digital copies, such as scans, screenshots, or saved photos, won’t be accepted.</div></div>
+    <div class="xrow"><div class="xl">Egypt:</div><div class="xq"><p>Before you get started: Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have your physical passport or driver’s license ready. You’ll be guided through this step automatically when you sign up.</p><p>Accepted documents: For agents in Egypt, we can only accept a passport or driver’s license for identity verification. National IDs and other documents won’t work. Use your phone to take a live photo of your actual passport or driver’s license—digital copies, such as scans, screenshots, or saved photos, won’t be accepted.</p></div></div>
   </div></div>`;
 function vFieldBad(c){ const v=S.txt[c.key]||''; return S.on[c.key] && (v.length>c.limit || (v.trim()===''&&S.touched[c.key])); }
 function vFieldHTML(c){
