@@ -842,7 +842,7 @@ function vidHTML(){
   return `<div class="tcard vid ${on?'':'off'}" id="card-vid">
     <div class="th"><span class="k">${VID.title}</span>
       <span class="swwrap"><button class="sw ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${VID.title}" onclick="toggle('vid')"${swLocked('vid')?' disabled':''}></button></span></div>
-    <div class="bd"><p class="ds">${VID.desc}</p>${vFieldHTML(VCARDS[0])}<hr class="vdiv">${vFieldHTML(VCARDS[1])}</div></div>`;
+    <div class="bd">${vFieldHTML(VCARDS[0])}<hr class="vdiv">${vFieldHTML(VCARDS[1])}</div></div>`;
 }
 function paintV(){
   const el=document.getElementById('card-vid'); if(!el) return;
