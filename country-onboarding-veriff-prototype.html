@@ -676,6 +676,8 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
   <button type="button" role="menuitem" id="s-eg" onclick="event.stopPropagation();scenario('eg')">Customized (both on)<span class="tg"></span></button>
   <button type="button" role="menuitem" id="s-off" onclick="event.stopPropagation();scenario('off')">Not customized (both off)<span class="tg"></span></button>
   <button type="button" role="menuitem" id="s-new" onclick="event.stopPropagation();scenario('new')">Egypt not set up yet (Add Country starts empty)<span class="tg"></span></button>
+  <div class="h">Add Country</div>
+  <button type="button" role="menuitem" id="s-fill" onclick="event.stopPropagation();fillAll()">Fill all fields (Egypt sample)<span class="tg"></span></button>
   <div class="h">Go to</div>
   <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('list')">Country list</button>
   <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('create')">Add Country › Step 2</button>
@@ -974,7 +976,7 @@ function veriffFail(extra){
 }
 
 /* ===== Modes: create (Add Country), view, edit =========================== */
-let MODE='create', SCN='eg', SAVED=null;
+let MODE='create', SCN='new', SAVED=null, FILL=false;
 const TODAY='2026/12/18';
 function swLocked(key){ return MODE==='view'; }
 function lockTip(key){
@@ -990,7 +992,7 @@ function load(p, key){
 function egyptData(){ return SAVED || PRESETS[SCN==='new'?'eg':SCN]; }
 function openWizard(mode, step){
   MODE=mode;
-  load(mode==='create' ? PRESETS[SCN] : egyptData());
+  load(mode==='create' ? (FILL ? PRESETS.eg : PRESETS[SCN]) : egyptData());
   const panes=['pane1','pane2','pane3'].map(id=>document.getElementById(id));
   panes.forEach(p=>{ p.classList.toggle('ro', mode==='view'); p.classList.toggle('lockstruct', mode==='edit');
     p.querySelectorAll('input,textarea').forEach(el=>el.disabled = mode==='view'); });
@@ -1032,7 +1034,7 @@ function openList(){
   document.getElementById('rows').innerHTML = R.map(r=>`<tr><td><span class="cn"><span class="fl">${r[0]}</span>${r[1]}${r[4]?'<span class="badge">Action needed</span>':''}</span></td><td>${r[2]}</td><td>${r[3]}</td>
     <td><span class="kebab"><button aria-label="Actions for ${r[1]}" ${r[5]?`onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"`:'disabled title="Prototype: use the Egypt row"'}>⋮</button>
     ${r[5]?`<span class="kmenu"><button onclick="openWizard('view')">View</button><button onclick="openWizard('edit')">Edit</button></span>`:''}</span></td></tr>`).join('');
-  document.getElementById('lfoot').textContent = egypt ? '' : 'Egypt isn’t set up yet. Use Add Country to create it.';
+  document.getElementById('lfoot').textContent = '';
   try{ window.scrollTo(0,0); }catch(e){}
 }
 document.addEventListener('click',e=>{ document.querySelectorAll('.kebab.open').forEach(k=>{ if(!k.contains(e.target)) k.classList.remove('open'); });
@@ -1052,7 +1054,13 @@ function ppGo(where){
   else if(where==='view') openWizard('view');
   else openWizard('edit',2);
 }
-scenario('eg');
+function fillAll(){
+  FILL=!FILL; document.getElementById('s-fill').classList.toggle('on',FILL);
+  document.getElementById('pp-proto').classList.remove('open');
+  const wiz=!document.getElementById('wizard').hidden;
+  if(wiz && MODE==='create'){ const step=S.step, mx=maxStep; load(FILL ? PRESETS.eg : PRESETS[SCN]); maxStep=mx; goStep(step); }
+}
+scenario('new');
 </script>
 </body>
 </html>
