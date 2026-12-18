@@ -820,7 +820,7 @@ function cardHTML(c){
       <p class="ds">${c.desc}</p>
       <p class="egl">Examples:</p>
       <div class="eg"><ul>${c.eg.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
-      <textarea rows="${c.limit>150?5:1}" ${c.limit>150?'data-grow ':'data-fit '}placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
+      <textarea rows="${c.limit>150?5:1}" ${c.limit>150?'data-grow ':'data-fit '}oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
       <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
     </div></div>`;
 }
@@ -838,7 +838,7 @@ function vFieldHTML(c){
   return `<div class="vfld ${vFieldBad(c)?'err':''}" id="fld-${c.key}">
     <p class="fl">${c.title}</p><p class="ds">${c.desc}</p>
     ${c.key==='veriff'?`<p class="egl">Example:</p><div class="eg"><ul>${c.eg.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:''}
-    <textarea rows="${grow?5:1}" ${grow?'data-grow ':'data-fit '}placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title}"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
+    <textarea rows="${grow?5:1}" ${grow?'data-grow ':'data-fit '}oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title}"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
     <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
     ${c.key==='email'?EMAIL_EG:''}</div>`;
 }
