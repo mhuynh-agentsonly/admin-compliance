@@ -484,6 +484,20 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .main{overflow:clip}
 .panel{overflow:clip}
 #wizard .stepper{position:sticky;top:0;z-index:20;border-radius:10px 10px 0 0}
+
+/* step bar = Figma "Progress step" (Admin DS) */
+.panel{border-radius:8px}
+#wizard .stepper{height:64px;box-sizing:border-box;padding:0 20px;gap:16px;background:#ffeece;border-radius:8px 8px 0 0;
+  box-shadow:0 4px 4px rgba(110,129,141,.05),0 0 2px rgba(110,129,141,.1)}
+#wizard .stepper .st{gap:8px;padding:0;white-space:nowrap;font-size:16px;font-weight:700;line-height:21px;color:#1d2939;opacity:1}
+#wizard .stepper .st + .st{border-left:0}
+#wizard .stepper .st + .st::before{content:"";width:1px;height:32px;border-radius:1px;background:#fec84b;margin-right:8px}
+#wizard .stepper .n{width:32px;height:32px;flex:0 0 32px;font-size:15px;line-height:24px;font-weight:700;background:#f79009;color:#fff;box-sizing:border-box}
+#wizard .stepper .st.now{color:#b54708}
+#wizard .stepper .st.now .n{background:#dc6803;box-shadow:0 0 0 4px #fec84b}
+#wizard .stepper .st.todo{opacity:.2;color:#1d2939}
+#wizard .stepper .st.todo .n{background:#f79009}
+#wizard .stepper button.st:hover{color:#b54708}
 </style>
 </head>
 <body>
