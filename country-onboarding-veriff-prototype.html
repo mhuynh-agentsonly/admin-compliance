@@ -512,7 +512,7 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .tcard.vid .vfld.err .cnt{color:var(--red)}
 .tcard.vid .vdiv{border:0;border-top:1px solid #eaecf0;margin:20px 0 4px}
 /* Referral email example = Figma "Referral email example" (same as Criminal History Declaration example) */
-.xex{margin-top:12px}
+.xex{margin-top:2px}
 .xbox{margin-top:2px;display:flex;flex-direction:column;gap:40px}
 .xbox[hidden]{display:none}
 .xrow{display:flex;flex-direction:column;gap:4px}
@@ -725,11 +725,11 @@ const STEPS = ['Personal Info','Verification','Consent & Declaration','Preview']
 /* The two new settings. Limits copy the existing fields (150 instruction, 500 long text) — pending PO. */
 const VCARDS = [
   {key:'veriff', title:'“Verify your ID” screen and “Verification Unsuccessful” message', limit:150,
-   desc:'Replaces the first point on the “Verify your ID” screen (“Prepare a valid government-issued photo ID”) and is added to the “Verification Unsuccessful” message.',
+   desc:'Replaces the first point on “Verify your ID” and is added to “Verification Unsuccessful”.',
    eg:['Egypt → Only a passport or driver’s license is accepted. National IDs and other documents won’t work.'],
    ph:'Enter the instruction agents will see', req:'This field is required.'},
   {key:'email', title:'Referral invitation email', limit:1000,
-   desc:'Replaces the whole “Before you get started” paragraph in the referral invitation email.',
+   desc:'Replaces the “Before you get started” paragraph.',
    eg:['Egypt → Before you get started: … have your physical passport or driver’s license ready … Accepted documents: For agents in Egypt, we can only accept…'],
    ph:'Enter the identity verification text', req:'This field is required.'}
 ];
