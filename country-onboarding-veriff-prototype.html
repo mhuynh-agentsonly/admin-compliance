@@ -415,6 +415,64 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 #pp-proto .tg::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:99px;background:#fff;transition:left .15s}
 #pp-proto .on .tg{background:#007460}
 #pp-proto .on .tg::after{left:14px}
+
+/* ===== Figma-matched replicas (Veriff card, Unsuccessful modal, referral email) ===== */
+.yt{background:rgba(68,76,231,.08)!important;outline:2px solid #444ce7!important;outline-offset:2px;border-radius:4px;font-weight:inherit!important;color:inherit!important}
+.yt-tag{background:#444ce7!important;font-size:12px!important;padding:3px 8px!important;top:-26px!important}
+.vm .yt-tag{top:auto!important;bottom:-26px!important}
+.vcrop{background:#f2f4f7;display:flex;justify-content:center;padding:48px 24px}
+.vc{width:592px;max-width:100%;background:#fff;border:1px solid #e4e7ec;border-radius:16px;box-shadow:0 4px 12px rgba(16,24,40,.08);font-family:inherit}
+.vc-head{padding:32px;display:flex;flex-direction:column;gap:8px;border-bottom:1px solid #e4e7ec}
+.vc-head img{display:block}.vc-head p{margin:0;font-size:16px;line-height:1.35;color:#344054}
+.vc-body{padding:32px 32px 40px}
+.vc-items{position:relative;display:flex;flex-direction:column;gap:16px}
+.vc-line{position:absolute;left:15.5px;top:12px;height:44px;border-left:1px solid #e4e7ec}
+.vc-it{position:relative;display:flex;gap:12px;padding-left:10px;font-size:18px;line-height:1.3;color:#344054}
+.vc-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#e4e7ec;margin-top:8px}
+.vc-it.ok{padding-left:0;gap:4px;align-items:center}
+.vc-ok{flex:none;width:32px;height:32px;border-radius:50%;background:#ebfff8;display:flex;align-items:center;justify-content:center}.vc-ok svg{width:16px;height:16px}
+.vc-it.ok span{font-weight:500}
+.vc-foot{padding:0 32px 32px;display:flex;flex-direction:column;gap:24px}
+.vc-consent{display:flex;gap:12px;font-size:12px;line-height:1.5;color:#475467}
+.vc-consent i{flex:none;width:20px;height:20px;border:1px solid #d0d5dd;border-radius:6px;margin-top:2px}
+.vc-consent u{color:#00896b}
+.vc-btn{border:1px solid #e4e7ec;border-radius:8px;text-align:center;font-size:16px;font-weight:500;color:#d0d5dd;padding:12px 20px}
+.vm{width:540px;max-width:100%;background:#fff;border-radius:20px;padding:32px 32px 0;text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:0 4px 12px rgba(16,24,40,.08)}
+.vm-txt{padding:24px 16px 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.vm-ic{width:56px;height:56px;border-radius:50%;background:#fef0c7;display:flex;align-items:center;justify-content:center}.vm-ic svg{width:28px;height:28px}
+.vm h4{margin:0;font-size:24px;font-weight:500;color:#101828;line-height:1.3}
+.vm-txt p{margin:0;font-size:16px;line-height:1.6;color:#344054}
+.vm-act{padding:32px 16px;display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
+.vm-btn{display:inline-block;background:linear-gradient(90deg,#009170,#3538cd);color:#fff;border-radius:100px;font-size:16px;font-weight:500;padding:10px 18px}
+.vm-help{margin:0;font-size:14px;line-height:20px;color:#344054}.vm-help u{font-weight:500}
+.vm-pow{margin:0;display:flex;align-items:center;gap:6px;font-size:12px;color:#667085}
+.em{background:#fff;color:#101828;font-size:16px;line-height:1.5}
+.em-wrap{padding:48px 32px;display:flex;flex-direction:column;gap:48px;align-items:flex-start}
+.em-wrap>img{display:block}.em-mascot{width:88px;height:88px}
+.em h2{margin:0;font-size:30px;line-height:1.3;color:#009170;font-weight:700}
+.em p{margin:0 0 16px}.em ul{margin:0 0 16px;padding-left:22px}
+.em-greet p:last-child,.em-main>div>p:last-child{margin-bottom:0}
+.em-main{display:flex;flex-direction:column;gap:24px;width:100%}
+.em-main .yt{display:block;padding:8px 10px;margin:26px -10px 16px}
+.em-main .yt p:last-child{margin-bottom:0}
+.em-opt{border-left:2px solid #31c09a;padding:8px 0 8px 12px}.em-opt p:last-child,.em-opt ul:last-child{margin-bottom:0}
+.em-wrap>p{margin:0}
+.em-btn{display:inline-block;background:linear-gradient(90deg,#009170,#3538cd);color:#fff;border-radius:100px;font-weight:500;padding:10px 18px}
+.em-foot{padding:0 24px 48px;margin:0 0 0;font-size:14px;line-height:20px}
+.em-foot p{margin:24px 0 4px;color:#667085;border-top:1px solid #e4e7ec;padding-top:24px}
+.em-foot a{color:#009170;word-break:break-all}
+.fullmail{padding:0!important}
+
+/* highlight group = auto layout: badge + highlighted text (DS Badge, Indigo, sm) */
+.ytg{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:1;min-width:0}
+.ytg .yt{display:block;align-self:stretch;position:static;padding:4px 6px;margin:0 -6px;outline:0!important;border:2px solid #444ce7;border-radius:6px;background:rgba(68,76,231,.08)!important}
+.ytg .yt-tag{position:static!important;background:#eef4ff!important;color:#3538cd!important;font-size:14px!important;font-weight:500;line-height:20px;padding:2px 8px!important;border-radius:16px}
+.vc-it .ytg{margin-top:-28px}
+.vm .ytg{width:100%;margin-top:8px}.vm .ytg .yt{margin:0;font-size:16px;line-height:1.6;color:#344054}
+.em-main .ytg .yt{margin:0 -10px;padding:8px 10px}
+.em ul li{font-size:16px!important;line-height:1.5!important;margin:0!important}
+.em-main .ytg{margin-bottom:16px}
+.mdl .em p{font-size:16px;line-height:1.5;color:#101828}.mdl .em .em-foot p{font-size:14px;line-height:20px;color:#667085}
 </style>
 </head>
 <body>
@@ -863,22 +921,31 @@ function mailParas(t){ return t.split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{ co
 /* Agent Portal "Verify your ID" screen — view-only replica for the Preview (frontend only, nothing is clickable). */
 function veriffScreen(first){
   return `<div class="vframe" aria-label="Agent Portal preview, view only"><span class="vtag">View only</span><div class="vcrop">
-    <div class="vs-box"><div class="vlogo">veriff <i></i></div>
-      <p>Agents Only would like to confirm your identity through a process powered by Veriff.</p><hr>
-      <ul><li><span class="yt"><b class="yt-tag">Your text</b>${esc(first)}</span></li><li>Check that your device’s camera is uncovered and working</li><li>Be prepared to take a selfie and photo of your ID</li></ul>
-      <div class="vs-consent"><i></i><span>I explicitly consent to Agents Only and its identity verification provider, Veriff, processing my ID document and facial images, including facial recognition and liveness detection (biometric data), to confirm my identity and eligibility to work on the platform. <u>Agents Only’s Privacy Policy</u> · <u>Veriff’s Privacy Notice</u></span></div>
-      <div class="vs-start">Start ID Verification</div></div>
+    <div class="vc">
+      <div class="vc-head"><img src="media/veriff-logo.svg" alt="veriff" width="123" height="34"><p>Agents Only would like to confirm your identity through a process powered by Veriff.</p></div>
+      <div class="vc-body"><div class="vc-items"><span class="vc-line"></span>
+        <div class="vc-it"><i class="vc-dot"></i><div class="ytg"><b class="yt-tag">Your text</b><span class="yt">${esc(first)}</span></div></div>
+        <div class="vc-it"><i class="vc-dot"></i><span>Check that your device’s camera is uncovered and working</span></div>
+        <div class="vc-it ok"><i class="vc-ok"><svg viewBox="0 0 16 16" fill="none"><path d="M14.67 7.39V8a6.67 6.67 0 1 1-3.95-6.1M14.67 2.67 8 9.34 6 7.34" stroke="#00896B" stroke-width="1.33" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Be prepared to take a selfie and photo of your ID</span></div>
+      </div></div>
+      <div class="vc-foot"><div class="vc-consent"><i></i><span>I explicitly consent to Agents Only and its identity verification provider, Veriff, processing my ID document and facial image, including facial recognition and liveness detection (biometric data), to confirm my identity and eligibility to work on the platform. Veriff retains verification images and biometric data in accordance with its applicable data retention policy. Agents Only retains only the verification reference ID for 3 months. For any questions or concerns about how my personal data is handled, including withdrawing this consent, I can contact privacy@agentsonly.com. <u>Agents Only’s Privacy Policy</u> • <u>Veriff’s Privacy Notice</u>.</span></div>
+        <div class="vc-btn">Start ID Verification</div></div>
+    </div>
   </div></div>`;
 }
 
 function veriffFail(extra){
-  return `<div class="vframe" aria-label="Agent Portal preview, view only"><span class="vtag">View only</span><div class="vfail">
-    <div class="vmodal"><div class="vlogo" style="justify-content:center">veriff <i></i></div><div class="vwarn">!</div>
-      <h4>Verification Unsuccessful</h4>
-      <p>We couldn’t complete identity verification. This may be due to image quality or document issues. <span class="yt"><b class="yt-tag">Your text</b>${esc(extra)}</span></p>
-      <span class="vretry">Retry Verification</span>
-      <p class="vhelp">Need help? Contact <u>recruitment@agentsonly.com</u></p>
-      <p class="vpow">Powered by <b>veriff</b></p></div></div></div>`;
+  return `<div class="vframe" aria-label="Agent Portal preview, view only"><span class="vtag">View only</span><div class="vcrop">
+    <div class="vm"><img src="media/veriff-logo.svg" alt="veriff" width="123" height="34">
+      <div class="vm-txt"><span class="vm-ic"><svg viewBox="0 0 28 28" fill="none"><path d="M14 10.5v4.67m0 4.66h.01M12.01 4.5 2.4 21.1a2.33 2.33 0 0 0 2 3.5h19.2a2.33 2.33 0 0 0 2-3.5L15.99 4.5a2.33 2.33 0 0 0-3.98 0Z" stroke="#DC6803" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h4>Verification Unsuccessful</h4>
+        <p>We couldn’t complete identity verification. This may be due to image quality or document issues.</p>
+        <div class="ytg below"><p class="yt">${esc(extra)}</p><b class="yt-tag">Your text</b></div></div>
+      <div class="vm-act"><span class="vm-btn">Retry Verification</span>
+        <p class="vm-help">Need help? Contact <u>recruitment@agentsonly.com</u></p>
+        <p class="vm-pow">Powered by <img src="media/veriff-logo.svg" alt="veriff" width="46" height="13"></p></div>
+    </div>
+  </div></div>`;
 }
 
 /* ===== Modes: create (Add Country), view, edit =========================== */
@@ -910,22 +977,25 @@ function openWizard(mode, step){
 }
 function openMail(){
   document.getElementById('mailSub').textContent=`What agents in ${S.country} receive. Your text replaces the “Before you get started” paragraph.`;
-  document.getElementById('mailBody').innerHTML=`<div class="logo">Agents Only</div>
+  document.getElementById('mailBody').innerHTML=`<div class="em"><div class="em-wrap">
+  <img src="media/ao-logo.svg" alt="Agents Only" width="120" height="41">
+  <img class="em-mascot" src="media/email-mascot.png" alt="" width="88" height="88">
   <h2>You’ve been invited!</h2>
-  <p><b>Hey Salma,</b></p><p><b>Your friend {Parent name} just invited you to Agents Only and will be your referrer. 🎉</b></p>
-  <p>Agents Only is all about putting YOU in control: pick your projects, set your schedule, work from anywhere, and get paid immediately.</p>
-  <p>Sound like you?</p>
-  <ul><li>Self-motivated and love getting things done</li><li>Reliable and thrive without someone looking over your shoulder</li><li>Always looking to stay one step ahead</li><li>Honest and do the right thing, even when no one’s watching</li></ul>
-  <p>…then you’re exactly who we’re looking for!</p>
-  <p><b>Quick heads-up:</b> You’ll need a PC or laptop to sign up—but have your phone nearby too. You’ll use it to complete the identity verification step.</p>
-  <div class="yt"><b class="yt-tag">Your text</b>${mailParas(S.txt.email)}</div>
-  <p><b>How to get started:</b></p>
-  <div class="opt"><p><b>💪 Full Setup</b></p><ul><li>Background check</li><li>1-min typing test</li><li>Short voice recording</li><li>Internet speed &amp; computer check</li></ul><p>This option unlocks access to ALL projects on the platform.</p></div>
-  <div class="opt"><p><b>⚡ Basic Setup (Recommended)</b></p><ul><li>Skip the checks for now</li></ul><p>You won’t see projects that require background checks until you complete full setup later.</p></div>
-  <p>Got questions? Reach out to your referrer—they’ve got your back.</p>
+  <div class="em-greet"><p><b>Hey Salma,</b></p><p><b>Your friend {Parent name} just invited you to Agents Only and will be your referrer. 🎉</b></p></div>
+  <div class="em-main"><div>
+    <p>Agents Only is all about putting YOU in control: pick your projects, set your schedule, work from anywhere, and get paid immediately.</p>
+    <p>Sound like you?</p>
+    <ul><li>Self-motivated and love getting things done</li><li>Reliable and thrive without someone looking over your shoulder</li><li>Always looking to stay one step ahead</li><li>Honest and do the right thing, even when no one’s watching</li></ul>
+    <p>…then you’re exactly who we’re looking for!</p>
+    <p><b>Quick heads-up:</b> You’ll need a PC or laptop to sign up—but have your phone nearby too. You’ll use it to complete the identity verification step.</p>
+    <div class="ytg"><b class="yt-tag">Your text</b><div class="yt">${mailParas(S.txt.email)}</div></div>
+    <p style="margin-bottom:0"><b>How to get started:</b></p></div>
+    <div class="em-opt"><p><b>💪 Full Setup</b></p><ul><li>Background check</li><li>1-min typing test</li><li>Short voice recording</li><li>Internet speed &amp; computer check</li></ul><p>This option unlocks access to <b>ALL</b> projects on the platform.</p></div>
+    <div class="em-opt"><p><b>⚡ Basic Setup (Recommended)</b></p><ul><li>Skip the checks for now</li></ul><p>You won’t see projects that require background checks until you complete full setup later.</p></div>
+    <p>Got questions? Reach out to your referrer—they’ve got your back.</p></div>
   <p>Cheers,<br>Agents Only Team</p>
-  <span class="cta">Become an Agent</span>
-  <p class="foot">If the button doesn’t work, follow this link to register your email address: <u>https://agentsonly.us.auth0.com/u/email-verification?ticket=…</u></p>`;
+  <span class="em-btn">Become an Agent</span></div>
+  <div class="em-foot"><p>If the button doesn’t work, follow this link to register your email address:</p><a>https://agentsonly.us.auth0.com/u/email-verification?ticket=uLqo815dOgA5uSdCxsjqv4E6QbESI74a#</a></div></div>`;
   const m=document.getElementById('mailModal'); m.hidden=false; m.querySelector('.mbody').scrollTop=0;
 }
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.getElementById('mailModal').hidden=true; });
