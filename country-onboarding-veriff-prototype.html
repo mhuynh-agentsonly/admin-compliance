@@ -678,6 +678,7 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
   <button type="button" role="menuitem" id="s-new" onclick="event.stopPropagation();scenario('new')">Egypt not set up yet (Add Country starts empty)<span class="tg"></span></button>
   <div class="h">Add Country</div>
   <button type="button" role="menuitem" id="s-fill" onclick="event.stopPropagation();fillAll()">Fill all fields (Egypt sample)<span class="tg"></span></button>
+  <button type="button" role="menuitem" onclick="event.stopPropagation();fillStep()">Fill this step (Egypt sample)</button>
   <div class="h">Go to</div>
   <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('list')">Country list</button>
   <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('create')">Add Country › Step 2</button>
@@ -1042,10 +1043,38 @@ document.addEventListener('click',e=>{ document.querySelectorAll('.kebab.open').
 
 /* ===== Prototype menu (applies silently, no toast) ======================== */
 function scenario(key){
-  SCN=key; SAVED=null;
+  const y=window.scrollY;
+  SCN=key;
   ['eg','off','new'].forEach(k=>document.getElementById('s-'+k).classList.toggle('on',k===key));
   document.getElementById('pp-proto').classList.remove('open');
-  openList();
+  if(key==='new') SAVED=null;
+  if(key!=='new'){ // apply Egypt's Veriff settings where you are, without resetting the flow
+    const on=key==='eg', v={veriff:on?EG_VERIFF:'', email:on?EG_EMAIL:''};
+    if(SAVED){ SAVED.on.veriff=SAVED.on.email=on; Object.assign(SAVED.txt,v); }
+    if(!document.getElementById('wizard').hidden && S){ S.on.veriff=S.on.email=on; Object.assign(S.txt,v); S.touched={}; refreshWizard(); }
+  }
+  if(!document.getElementById('listPage').hidden) openList();
+  window.scrollTo(0,y);
+}
+/* re-render the open wizard in place (same step, same scroll) */
+function refreshWizard(){
+  renderCards();
+  if(MODE==='view') document.querySelectorAll('#pane2 input,#pane2 textarea').forEach(el=>el.disabled=true);
+  if(S.step===4) document.getElementById('pane4').innerHTML=previewHTML();
+  gate();
+}
+function applySteps(src, steps){
+  if(steps.includes(1)){ S.addr=clone(src.addr); S.ids=clone(src.ids); S.idTouched=S.ids.map(()=>false); renderAddr(); renderIds(); }
+  if(steps.includes(2)){ S.on=clone(src.on); S.txt=clone(src.txt); S.touched={}; }
+  if(steps.includes(3)){ S.checks=clone(src.checks); S.stmts=clone(src.stmts); S.repTouched={}; S.span=src.span;
+    document.getElementById('span').value=src.span; document.getElementById('instr').value=src.instr; setInstr(src.instr); renderRep('checks'); renderRep('stmts'); }
+  refreshWizard();
+}
+function inEditableWizard(){ return !document.getElementById('wizard').hidden && MODE!=='view'; }
+function fillStep(){
+  document.getElementById('pp-proto').classList.remove('open');
+  if(!inEditableWizard() || S.step===4) return;
+  const y=window.scrollY; applySteps(PRESETS.eg,[S.step]); window.scrollTo(0,y);
 }
 function ppGo(where){
   document.getElementById('pp-proto').classList.remove('open');
@@ -1057,8 +1086,7 @@ function ppGo(where){
 function fillAll(){
   FILL=!FILL; document.getElementById('s-fill').classList.toggle('on',FILL);
   document.getElementById('pp-proto').classList.remove('open');
-  const wiz=!document.getElementById('wizard').hidden;
-  if(wiz && MODE==='create'){ const step=S.step, mx=maxStep; load(FILL ? PRESETS.eg : PRESETS[SCN]); maxStep=mx; goStep(step); }
+  if(inEditableWizard() && MODE==='create'){ const y=window.scrollY; applySteps(FILL ? PRESETS.eg : PRESETS.new,[1,2,3]); window.scrollTo(0,y); }
 }
 scenario('new');
 </script>
