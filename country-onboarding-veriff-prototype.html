@@ -335,8 +335,8 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .mdl h3{margin:0 0 6px;font-size:18px}
 .mdl p{margin:0 0 20px;color:var(--ink2);font-size:14px}
 .mdl .r{display:flex;gap:10px;justify-content:flex-end}
-.mdl.wide{width:800px;max-width:calc(100vw - 48px);padding:24px;display:flex;flex-direction:column;max-height:calc(100vh - 64px)}
-.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+.mdl.wide{width:800px;max-width:calc(100vw - 48px);padding:24px;border-radius:20px;display:flex;flex-direction:column;max-height:calc(100vh - 64px)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
 .mhead h3{font-size:20px;font-weight:500;margin:0 0 4px}.mhead .msub{margin:0;font-size:14px;color:var(--muted)}
 .mx{border:0;background:none;font-size:24px;line-height:1;color:var(--muted);cursor:pointer;padding:0 4px}
 .mbody{overflow:auto;border:1px solid var(--line);border-radius:8px}
@@ -579,6 +579,7 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 <div class="ov" id="mailModal" hidden onclick="if(event.target===this)this.hidden=true"><div class="mdl wide" role="dialog" aria-modal="true" aria-labelledby="mailT">
   <div class="mhead"><div><h3 id="mailT">Referral invitation email</h3><p class="msub" id="mailSub"></p></div><button class="mx" aria-label="Close" onclick="document.getElementById('mailModal').hidden=true">×</button></div>
   <div class="mbody"><div class="fullmail" id="mailBody"></div></div>
+  <div class="r" style="margin-top:24px"><button class="btn2" onclick="document.getElementById('mailModal').hidden=true">Close</button></div>
 </div></div>
 <div class="ov" id="exitModal" hidden><div class="mdl" role="dialog" aria-modal="true">
   <h3>Are you sure you want to exit without saving?</h3>
