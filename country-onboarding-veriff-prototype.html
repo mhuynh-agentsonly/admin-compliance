@@ -884,7 +884,7 @@ const PRESETS = {
   eg: EGYPT,
   off: Object.assign({}, EGYPT, {on:{veriff:false, email:false, gov:true, police:true}, txt:Object.assign({}, EGYPT.txt, {veriff:'', email:''})}),
   new: {country:'Egypt', flag:'🇪🇬', addr:['','','','','',''], ids:[''], on:{veriff:false,email:false,gov:true,police:true},
-        txt:{veriff:'',email:'',gov:'',police:''}, checks:[''], span:'', instr:'', stmts:['']}
+        txt:{veriff:'',email:'',gov:'',police:''}, checks:['',''], span:'', instr:'', stmts:['','','','']}
 };
 
 let S, maxStep = 1;
@@ -1015,10 +1015,13 @@ function renderRep(id){
     const over=v.length>lim, bad=over||(v.trim()===''&&(S.repTouched[id]||[])[i]);
     return `<div class="ri"><div class="w ${bad?'err':''}"><textarea class="inp" rows="1" ${MODE==='view'?'disabled':''} onkeydown="if(event.key==='Enter')event.preventDefault()" oninput="setRep('${id}',${i},this.value);autoH(this)" onblur="(S.repTouched['${id}']=S.repTouched['${id}']||[])[${i}]=true;renderRep('${id}')">${esc(v)}</textarea>
       ${v.length?`<div class="c">${v.length}/${lim}</div>`:''}${bad?`<div class="e">${over?'Exceeds '+lim+' character maximum by '+(v.length-lim)+'.':msg}</div>`:''}</div>
-      ${i>0?`<button class="del" onclick="S['${id}'].splice(${i},1);renderRep('${id}');gate()" aria-label="Remove">${TRASH}</button>`:''}</div>`;
+      ${i>=REP_DEFAULTS[id]?`<button class="del" onclick="S['${id}'].splice(${i},1);renderRep('${id}');gate()" aria-label="Remove">${TRASH}</button>`:''}</div>`;
   }).join('');
   el.querySelectorAll('textarea').forEach(autoH);
 }
+/* Default rows (Figma 22012:94471): the first 2 background check items and the first 4 statements can't be removed;
+   added rows get a trash button. */
+const REP_DEFAULTS={checks:2,stmts:4};
 /* Repeater fields wrap like the DS Input field in Figma: one line, growing with the text. */
 function autoH(t){ if(!t.offsetParent) return; t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
 function setRep(id,i,v){ S[id][i]=v; const lim=id==='checks'?CHECK_LIMIT:STMT_LIMIT; const w=document.querySelectorAll('#'+id+' .w')[i];
