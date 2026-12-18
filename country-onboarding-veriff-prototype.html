@@ -525,6 +525,7 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .tcard .row2{justify-content:space-between;text-align:left}
 .tcard .emsg2{font-size:14px;line-height:20px;color:#f04438;text-align:left}
 
+.tcard textarea[data-fit]{resize:none;overflow:hidden;min-height:0}
 .tcard textarea[data-grow]{resize:vertical;min-height:108px;overflow-y:auto;max-height:none}
 </style>
 </head>
@@ -819,7 +820,7 @@ function cardHTML(c){
       <p class="ds">${c.desc}</p>
       <p class="egl">Examples:</p>
       <div class="eg"><ul>${c.eg.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
-      <textarea rows="${c.limit>150?5:2}" ${c.limit>150?'data-grow ':''}placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
+      <textarea rows="${c.limit>150?5:1}" ${c.limit>150?'data-grow ':'data-fit '}placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
       <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
     </div></div>`;
 }
@@ -837,7 +838,7 @@ function vFieldHTML(c){
   return `<div class="vfld ${vFieldBad(c)?'err':''}" id="fld-${c.key}">
     <p class="fl">${c.title}</p><p class="ds">${c.desc}</p>
     ${c.key==='veriff'?`<p class="egl">Example:</p><div class="eg"><ul>${c.eg.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:''}
-    <textarea rows="${grow?5:2}" ${grow?'data-grow ':''}placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title}"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
+    <textarea rows="${grow?5:1}" ${grow?'data-grow ':'data-fit '}placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title}"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
     <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
     ${c.key==='email'?EMAIL_EG:''}</div>`;
 }
@@ -861,7 +862,7 @@ const ALLC = () => VCARDS.concat(DCARDS);
 function renderCards(){
   document.getElementById('veriffCards').innerHTML = vidHTML();
   document.getElementById('docCards').innerHTML = DCARDS.map(cardHTML).join('');
-  requestAnimationFrame(()=>document.querySelectorAll('textarea[data-grow]').forEach(fitTA));
+  requestAnimationFrame(()=>document.querySelectorAll('textarea[data-grow],textarea[data-fit]').forEach(fitTA));
 }
 function paintCard(key){
   if(key==='veriff'||key==='email'||key==='vid') return paintV();
@@ -880,7 +881,9 @@ function toggle(key){
   if(S.on[key]) setTimeout(()=>document.querySelector('#card-'+key+' textarea').focus(),0); }
 /* long text field: grows with the text up to 200px, then scrolls; the corner handle can still drag it taller */
 const TA_MAX=200;
-function fitTA(el){ if(!el.hasAttribute('data-grow')||el.dataset.user||!el.offsetParent) return;
+/* short (150) fields = Figma Input field: one line when empty, grow with the text, no max height, no handle */
+function fitTA(el){ if(el.hasAttribute('data-fit')){ if(!el.offsetParent) return; el.style.height='auto'; el.style.height=(el.scrollHeight+2)+'px'; return; }
+  if(!el.hasAttribute('data-grow')||el.dataset.user||!el.offsetParent) return;
   el.style.height='auto'; el.style.height=Math.min(el.scrollHeight+2,TA_MAX)+'px'; el.dataset.h=el.offsetHeight; }
 document.addEventListener('mouseup',e=>{ const el=e.target; if(el.matches&&el.matches('textarea[data-grow]')&&el.dataset.h&&Math.abs(el.offsetHeight-el.dataset.h)>2) el.dataset.user=1; });
 function setTxt(key,v){ S.txt[key]=v; paintCard(key); }
@@ -937,7 +940,7 @@ function goStep(n){
   pb.hidden = n!==4 || MODE==='view'; pb.textContent = MODE==='edit'?'Save':'Publish';
   if(n===4) document.getElementById('pane4').innerHTML = previewHTML();
   renderStepper(); gate();
-  document.querySelectorAll('#pane'+n+' textarea[data-grow]').forEach(fitTA);
+  document.querySelectorAll('#pane'+n+' textarea[data-grow],#pane'+n+' textarea[data-fit]').forEach(fitTA);
   try{ window.scrollTo(0,0); }catch(e){}
 }
 function next(){
