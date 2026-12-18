@@ -24,7 +24,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:#e9ebef;font-family:var(--font);color:var(--ink);padding-bottom:72px;
+body{background:var(--bg);font-family:var(--font);color:var(--ink);padding-bottom:0;
   -webkit-font-smoothing:antialiased;font-size:14px;line-height:1.45}
 button{font-family:inherit}
 
@@ -47,7 +47,7 @@ button{font-family:inherit}
 .sb.on{background:#0bb98a;color:#fff}
 
 /* ===== App shell ========================================================== */
-.app{display:flex;min-height:760px;max-width:1400px;margin:0 auto;background:var(--panel)}
+.app{display:flex;min-height:100vh;background:var(--panel)}
 
 /* --- Sidebar --- */
 .side{width:256px;flex:0 0 256px;background:#fff;border-right:1px solid var(--line);
@@ -302,6 +302,85 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .mail b{color:var(--ink)}
 .mail .fade{color:var(--muted)}
 .mail .hl{background:#fffaeb;border-radius:6px;padding:8px 10px;margin:0 -10px 10px}
+
+/* ===== Country list page ================================================== */
+.catitle{margin:8px 0 22px;font-size:28px;font-weight:700;letter-spacing:-.015em;position:relative;z-index:1}
+.catabs{display:flex;gap:0;background:#e0f6fe;padding:0 20px}
+.catabs span{padding:16px 16px 13px;font-size:14px;font-weight:600;color:var(--ink3);border-bottom:3px solid transparent}
+.catabs span.on{color:var(--ink);border-bottom-color:var(--cyan)}
+.lcard{margin:24px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.lhead{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 22px 16px}
+.addc{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;font-size:14px}
+.addc svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.ltab{width:100%;border-collapse:collapse;font-size:13.5px}
+.ltab th{text-align:left;font-size:12px;font-weight:600;color:var(--ink3);background:#f9fafb;padding:10px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ltab td{padding:12px 22px;border-bottom:1px solid var(--line);color:var(--ink2)}
+.ltab th:last-child,.ltab td:last-child{text-align:right;width:90px}
+.ltab .cn{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:500}
+.ltab .fl{font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:17px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#fffaeb;color:#b54708;margin-left:6px}
+.kebab{position:relative;display:inline-block}
+.kebab>button{border:0;background:none;cursor:pointer;width:30px;height:30px;border-radius:6px;color:var(--ink3);font-size:18px;line-height:1}
+.kebab>button:hover{background:var(--card)}
+.kebab>button:disabled{cursor:default;opacity:.45;background:none}
+.kmenu{display:none;position:absolute;right:0;top:calc(100% + 4px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 24px rgba(16,24,40,.12);padding:4px;z-index:20;min-width:120px;text-align:left}
+.kebab.open .kmenu{display:block}
+.kmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-radius:6px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.kmenu button:hover{background:var(--card)}
+.lfoot{padding:12px 22px;font-size:12.5px;color:var(--ink3)}
+/* ===== Modal ============================================================== */
+.ov{position:fixed;inset:0;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;z-index:400}
+.ov[hidden]{display:none}
+.mdl{background:#fff;border-radius:12px;width:400px;padding:24px;box-shadow:0 20px 48px rgba(16,24,40,.2)}
+.mdl h3{margin:0 0 6px;font-size:18px}
+.mdl p{margin:0 0 20px;color:var(--ink2);font-size:14px}
+.mdl .r{display:flex;gap:10px;justify-content:flex-end}
+.btn2{background:#fff;border:1px solid var(--border);color:var(--ink2);border-radius:8px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer}
+/* ===== Locked switch (Edit / View) ======================================== */
+.swwrap{position:relative;display:inline-flex}
+.sw:disabled{opacity:.45;cursor:not-allowed}
+.swwrap[data-tip]:hover::after{content:attr(data-tip);position:absolute;right:-8px;bottom:calc(100% + 8px);width:240px;background:var(--ink);color:#fff;font-size:12.5px;line-height:1.4;padding:8px 11px;border-radius:7px;font-weight:400;z-index:5}
+.tcard textarea:disabled,.fld input:disabled,.rep input:disabled,.plain input:disabled,.plain textarea:disabled{background:#f9fafb;color:var(--ink3);cursor:not-allowed}
+.ro .add,.ro .del,.lockstruct .add,.lockstruct .del{display:none!important}
+/* ===== Agent Portal "Verify your ID" screen, view-only replica ============ */
+.vframe{max-width:1000px;border:1px solid var(--border);border-radius:12px;overflow:hidden;pointer-events:none;user-select:none;position:relative}
+.vs{display:flex;min-height:560px;background:linear-gradient(135deg,#f3c76b 0%,#7fd1c0 45%,#9fb7e8 100%)}
+.vs-rail{width:46px;background:#fff;display:flex;flex-direction:column;align-items:center;padding:14px 0}
+.vs-card{flex:1;margin:22px 26px;background:#fff;border-radius:16px;display:flex;padding:26px 28px 18px;gap:30px}
+.vs-steps{list-style:none;margin:0;padding:0;width:170px;flex:none}
+.vs-steps li{display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--ink2);margin-bottom:14px;font-weight:500}
+.vs-steps li::before{content:attr(data-n);width:17px;height:17px;border-radius:50%;background:#d0d5dd;color:#fff;font-size:9.5px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
+.vs-steps li.d::before{content:"✓";background:#12b76a}
+.vs-steps li.c{color:#00866e;font-weight:700}
+.vs-steps li.c::before{background:#00a686}
+.vs-main{flex:1;min-width:0;display:flex;flex-direction:column}
+.vs-main h4{margin:0 0 14px;font-size:19px;font-weight:600;color:var(--ink)}
+.vs-main>p{margin:0 0 12px;font-size:11.5px;color:var(--ink2)}
+.vs-box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;max-width:430px}
+.vs-box .vlogo{font-size:22px}
+.vs-box>p{font-size:11.5px;color:var(--ink2);margin:4px 0 12px}
+.vs-box hr{border:0;border-top:1px solid var(--line);margin:0 -18px 10px}
+.vs-box ul{list-style:none;margin:0 0 12px;padding:0}
+.vs-box li{display:flex;gap:9px;font-size:12.5px;color:var(--ink);margin:8px 0;line-height:1.4}
+.vs-box li::before{content:"";width:6px;height:6px;border-radius:50%;background:#d0d5dd;flex:none;margin:6px 4px 0}
+.vs-consent{display:flex;gap:8px;font-size:9.5px;line-height:1.45;color:var(--ink3);margin-bottom:12px}
+.vs-consent i{width:12px;height:12px;border:1px solid var(--border);border-radius:3px;flex:none;margin-top:1px}
+.vs-start{border:1px solid var(--line);border-radius:7px;text-align:center;font-size:11.5px;color:var(--muted);padding:8px}
+.vs-foot{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+.vs-next{background:#b3e7dc;color:#fff;border-radius:7px;font-size:11.5px;font-weight:600;padding:7px 18px}
+.vtag{position:absolute;top:10px;right:10px;background:var(--ink);color:#fff;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}
+/* ===== Prototype menu (same look as the other prototypes) — prototype-only ==== */
+#pp-proto{position:fixed;right:16px;bottom:16px;z-index:500;font-family:inherit}
+#pp-proto .pbtn{display:inline-flex;align-items:center;gap:6px;background:#111827;color:#fff;border:none;border-radius:999px;padding:7px 12px;font-size:12.5px;font-family:inherit;cursor:pointer;box-shadow:0 6px 16px rgba(16,24,40,.2)}
+#pp-proto .menu{display:none;position:absolute;right:0;bottom:calc(100% + 8px);width:290px;background:#fff;border:1px solid #E5E7EB;border-radius:12px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px}
+#pp-proto.open .menu{display:block}
+#pp-proto .h{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#9CA3AF;padding:8px 10px 4px}
+#pp-proto .menu button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:none;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13.5px;color:#111827;cursor:pointer;text-align:left}
+#pp-proto .menu button:hover{background:#F3F4F6}
+#pp-proto .tg{margin-left:auto;width:28px;height:16px;border-radius:99px;background:#D1D5DB;position:relative;flex:none}
+#pp-proto .tg::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:99px;background:#fff;transition:left .15s}
+#pp-proto .on .tg{background:#007460}
+#pp-proto .on .tg::after{left:14px}
 </style>
 </head>
 <body>
@@ -342,8 +421,22 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
         <circle cx="36" cy="164" r="10"/><circle cx="112" cy="172" r="13"/><circle cx="196" cy="160" r="12"/>
       </g>
     </svg>
+    <div id="listPage">
+      <h1 class="catitle">Country Admin</h1>
+      <section class="panel">
+        <div class="catabs"><span>Background Checks</span><span class="on">Onboarding</span><span>Tax Details</span><span>System Requirements</span></div>
+        <div class="lcard">
+          <div class="lhead"><div><h2 class="h2">Country Onboarding</h2><p class="sub">Configure the agent’s onboarding mechanism for each country.</p></div>
+            <button class="next addc" onclick="openWizard('create')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add Country</button></div>
+          <table class="ltab"><thead><tr><th>Country</th><th>Last Updated</th><th>Created On</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table>
+          <div class="lfoot" id="lfoot"></div>
+        </div>
+      </section>
+    </div>
+
+    <div id="wizard" hidden>
     <div class="crumb">
-      <button aria-label="Exit"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
+      <button aria-label="Exit" onclick="exitWizard()"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg></button>
       <h1>Exit Add Country</h1>
     </div>
 
@@ -440,23 +533,28 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
         </span>
       </div>
     </section>
+    </div>
   </main>
 </div>
 
+<div class="ov" id="exitModal" hidden><div class="mdl" role="dialog" aria-modal="true">
+  <h3>Are you sure you want to exit without saving?</h3>
+  <p>Your changes won’t be saved.</p>
+  <div class="r"><button class="btn2" onclick="document.getElementById('exitModal').hidden=true">Cancel</button><button class="next" onclick="document.getElementById('exitModal').hidden=true;openList()">Exit</button></div>
+</div></div>
+
 <!-- Prototype controls — not part of the product -->
-<div class="strip">
-  <span class="scopetag">Veriff customization</span>
-  <span class="sl">Scenario</span>
-  <span class="segwrap">
-    <button class="sb" id="s-eg"    onclick="scenario('eg')">Egypt — customized</button>
-    <button class="sb" id="s-off"   onclick="scenario('off')">Egypt — not customized</button>
-    <button class="sb" id="s-new"   onclick="scenario('new')">New country — empty</button>
-  </span>
-  <span class="sl">Jump to</span>
-  <span class="segwrap">
-    <button class="sb" onclick="jump(1)">1</button><button class="sb" onclick="jump(2)">2</button><button class="sb" onclick="jump(3)">3</button><button class="sb" onclick="jump(4)">4</button>
-  </span>
-</div>
+<div id="pp-proto"><div class="menu" role="menu">
+  <div class="h">Egypt's Veriff settings</div>
+  <button type="button" role="menuitem" id="s-eg" onclick="event.stopPropagation();scenario('eg')">Customized (both on)<span class="tg"></span></button>
+  <button type="button" role="menuitem" id="s-off" onclick="event.stopPropagation();scenario('off')">Not customized (both off)<span class="tg"></span></button>
+  <button type="button" role="menuitem" id="s-new" onclick="event.stopPropagation();scenario('new')">Egypt not set up yet (Add Country starts empty)<span class="tg"></span></button>
+  <div class="h">Go to</div>
+  <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('list')">Country list</button>
+  <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('create')">Add Country › Step 2</button>
+  <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('view')">View Egypt (Preview)</button>
+  <button type="button" role="menuitem" onclick="event.stopPropagation();ppGo('edit')">Edit Egypt › Step 2</button>
+</div><button type="button" class="pbtn" onclick="event.stopPropagation();document.getElementById('pp-proto').classList.toggle('open')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Prototype</button></div>
 <script>
 /* ---------------------------------------------------------------------------
    Country Onboarding — Add Country wizard, all 4 steps, with the new
@@ -556,12 +654,12 @@ function cardHTML(c){
   const on=S.on[c.key], v=S.txt[c.key]||'', over=v.length>c.limit, empty=on && v.trim()==='' && S.touched[c.key];
   return `<div class="tcard ${on?'':'off'} ${(on&&(over||empty))?'err':''}" id="card-${c.key}">
     <div class="th"><span class="k">${c.title}</span>
-      <button class="sw ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${c.title}" onclick="toggle('${c.key}')"></button></div>
+      <span class="swwrap"${lockTip(c.key)}><button class="sw ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${c.title}" onclick="toggle('${c.key}')"${swLocked(c.key)?' disabled':''}></button></span></div>
     <div class="bd">
       <p class="ds">${c.desc}</p>
       <p class="egl">Examples:</p>
       <div class="eg"><ul>${c.eg.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>
-      <textarea rows="${c.limit>150?8:2}" placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text">${esc(v)}</textarea>
+      <textarea rows="${c.limit>150?8:2}" placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title} text"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
       <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
     </div></div>`;
 }
@@ -613,7 +711,7 @@ const MSG = {1:'The identification field and at least 2 address fields must be f
   2:'Fill in the text for every setting that’s turned on, within the character limit.',
   3:'Fill in all background check items, the instructions and all statements before you can continue.'};
 function gate(){
-  const n=S.step, ok=stepOk(n);
+  const n=S.step, ok=MODE==='view'||stepOk(n);
   document.getElementById('nextBtn').disabled=!ok;
   const m=document.getElementById('footMsg'); m.textContent=MSG[n]||''; m.classList.toggle('hide', ok||n===4);
 }
@@ -632,12 +730,14 @@ function goStep(n){
   S.step=n; maxStep=Math.max(maxStep,n);
   [1,2,3,4].forEach(k=>document.getElementById('pane'+k).hidden = k!==n);
   document.getElementById('nextBtn').hidden = n===4;
-  document.getElementById('publishBtn').hidden = n!==4;
+  const pb=document.getElementById('publishBtn');
+  pb.hidden = n!==4 || MODE==='view'; pb.textContent = MODE==='edit'?'Save':'Publish';
   if(n===4) document.getElementById('pane4').innerHTML = previewHTML();
   renderStepper(); gate();
   try{ window.scrollTo(0,0); }catch(e){}
 }
 function next(){
+  if(MODE==='view'){ goStep(S.step+1); return; }
   if(!stepOk(S.step)){ // show what's missing
     if(S.step===2){ ALLC().forEach(c=>{ S.touched[c.key]=true; paintCard(c.key); }); }
     return;
@@ -645,7 +745,7 @@ function next(){
   goStep(S.step+1);
 }
 function jump(n){ maxStep=Math.max(maxStep,n); goStep(n); }
-function publish(){ document.getElementById('publishBtn').textContent='Published'; document.getElementById('publishBtn').disabled=true; }
+function publish(){ SAVED=clone(S); SAVED.updated=TODAY; if(!SAVED.created) SAVED.created=TODAY; openList(); }
 
 /* ===== Step 4: Preview =================================================== */
 function previewHTML(){
@@ -660,9 +760,6 @@ function previewHTML(){
 
   const vOn=S.on.veriff && S.txt.veriff.trim();
   const eOn=S.on.email && S.txt.email.trim();
-  const bullets=[vOn?`<li class="cust"><span class="ck"></span><span>${esc(S.txt.veriff)}</span></li>`:`<li><span class="ck"></span><span>Prepare a valid government-issued photo ID</span></li>`,
-    `<li><span class="ck"></span><span>Check that your device’s camera is uncovered and working</span></li>`,
-    `<li><span class="ck"></span><span>Be prepared to take a selfie and photo of your ID</span></li>`].join('');
 
   return `
     <h2 class="h2">Preview</h2>
@@ -680,13 +777,8 @@ function previewHTML(){
 
     <div class="rule"></div>
     <h3 class="pvh">Identity verification (Veriff) <span class="tag ${vOn?'cu':'df'}">${vOn?'Customized':'Default'}</span></h3>
-    <p class="pvlead">${vOn?'Your instruction replaces the first point on the “Verify your ID” screen.':'Agents see the default “Verify your ID” screen.'}</p>
-    <div class="vcard">
-      <div class="vlogo">veriff <i></i></div>
-      <p class="vt">Agents Only would like to confirm your identity through a process powered by Veriff.</p>
-      <ul>${bullets}</ul>
-      <div class="vbtn">Start ID Verification</div>
-    </div>
+    <p class="pvlead">${vOn?'This is the “Verify your ID” screen agents see in the Agent Portal. Your instruction replaces the first point.':'This is the default “Verify your ID” screen agents see in the Agent Portal.'}</p>
+    ${veriffScreen(vOn?S.txt.veriff:'Prepare a valid government-issued photo ID')}
 
     <div class="rule"></div>
     <h3 class="pvh">Verification</h3>
@@ -719,18 +811,78 @@ function previewHTML(){
 function mailParas(t){ return t.split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{ const m=x.match(/^([^:\n]{1,40}:)([\s\S]*)$/);
   return `<p>${m?`<b>${esc(m[1])}</b>${esc(m[2])}`:esc(x)}</p>`; }).join('').replace(/\n/g,'<br>'); }
 
-/* ===== Scenarios ========================================================= */
-function scenario(key){
-  const p=clone(PRESETS[key]);
-  S={...p, step:1, idTouched:p.ids.map(()=>false), touched:{}, repTouched:{}};
-  maxStep = key==='new'?1:4;
-  document.querySelectorAll('.ctry').forEach(e=>e.textContent=p.country);
-  document.getElementById('ctryName').textContent=p.country; document.getElementById('ctryFlag').textContent=p.flag;
-  ['eg','off','new'].forEach(k=>document.getElementById('s-'+k).classList.toggle('on',k===key));
+/* Agent Portal "Verify your ID" screen — view-only replica for the Preview (frontend only, nothing is clickable). */
+function veriffScreen(first){
+  const steps=['Personal Info','Identity Verification','Document Upload','Work Experience','Qualifications & Skills','Project Preference'];
+  return `<div class="vframe" aria-label="Agent Portal preview, view only"><span class="vtag">View only</span><div class="vs">
+    <aside class="vs-rail"><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></aside>
+    <div class="vs-card">
+      <ol class="vs-steps">${steps.map((t,i)=>`<li data-n="${i+1}" class="${i===0?'d':i===1?'c':''}">${t}</li>`).join('')}</ol>
+      <div class="vs-main"><h4>Verify your ID</h4><p>We need to confirm who you are before activating your account.</p>
+        <div class="vs-box"><div class="vlogo">veriff <i></i></div>
+          <p>Agents Only would like to confirm your identity through a process powered by Veriff.</p><hr>
+          <ul><li>${esc(first)}</li><li>Check that your device’s camera is uncovered and working</li><li>Be prepared to take a selfie and photo of your ID</li></ul>
+          <div class="vs-consent"><i></i><span>I explicitly consent to Agents Only and its identity verification provider, Veriff, processing my ID document and facial images, including facial recognition and liveness detection (biometric data), to confirm my identity and eligibility to work on the platform. <u>Agents Only’s Privacy Policy</u> · <u>Veriff’s Privacy Notice</u></span></div>
+          <div class="vs-start">Start ID Verification</div></div>
+        <div class="vs-foot"><span class="vs-next">Next</span></div></div>
+    </div></div></div>`;
+}
+
+/* ===== Modes: create (Add Country), view, edit =========================== */
+let MODE='create', SCN='eg', SAVED=null;
+const TODAY='2026/12/18';
+function swLocked(key){ return MODE==='view' || (MODE==='edit' && (key==='veriff'||key==='email')); }
+function lockTip(key){
+  if(MODE!=='edit' || !(key==='veriff'||key==='email')) return '';
+  return ` data-tip="${S.on[key]?'This setting can’t be turned off in Edit mode. You can still edit the text.':'This setting wasn’t turned on during setup and can’t be added in Edit mode.'}"`;
+}
+function load(p, key){
+  S={...clone(p), step:1, idTouched:p.ids.map(()=>false), touched:{}, repTouched:{}};
+  document.querySelectorAll('.ctry').forEach(e=>e.textContent=S.country);
+  document.getElementById('ctryName').textContent=S.country; document.getElementById('ctryFlag').textContent=S.flag;
   document.getElementById('span').value=S.span; document.getElementById('instr').value=S.instr; setInstr(S.instr);
-  const pb=document.getElementById('publishBtn'); pb.textContent='Publish'; pb.disabled=false;
   renderAddr(); renderIds(); renderCards(); renderRep('checks'); renderRep('stmts');
-  goStep(key==='new'?1:2);
+}
+function egyptData(){ return SAVED || PRESETS[SCN==='new'?'eg':SCN]; }
+function openWizard(mode, step){
+  MODE=mode;
+  load(mode==='create' ? PRESETS[SCN] : egyptData());
+  const panes=['pane1','pane2','pane3'].map(id=>document.getElementById(id));
+  panes.forEach(p=>{ p.classList.toggle('ro', mode==='view'); p.classList.toggle('lockstruct', mode==='edit');
+    p.querySelectorAll('input,textarea').forEach(el=>el.disabled = mode==='view'); });
+  document.getElementById('listPage').hidden=true; document.getElementById('wizard').hidden=false;
+  maxStep = mode==='create' ? 1 : 4;
+  if(mode==='create' && step) maxStep=step;
+  goStep(step || (mode==='view'?4:1));
+}
+function exitWizard(){ if(MODE==='view') openList(); else document.getElementById('exitModal').hidden=false; }
+function openList(){
+  document.getElementById('wizard').hidden=true; document.getElementById('listPage').hidden=false;
+  const egypt = SCN!=='new' || SAVED;
+  const R=[['🇩🇪','Germany','2024/11/30','2024/11/30',1],['🇨🇳','China','2024/11/30','2024/11/30',1],['🇸🇻','El Salvador','2024/11/30','2024/11/30',1],['🇬🇪','Georgia','2024/11/30','2024/11/30',1],['🇫🇷','France','2024/11/30','2024/11/30',1],['🇩🇰','Denmark','2024/11/27','2024/11/27',1],['🇯🇵','Japan','2024/11/27','2024/11/27',1]];
+  if(egypt) R.unshift(['🇪🇬','Egypt',(SAVED&&SAVED.updated)||'2026/12/16',(SAVED&&SAVED.created)||'2026/12/16',0,1]);
+  document.getElementById('rows').innerHTML = R.map(r=>`<tr><td><span class="cn"><span class="fl">${r[0]}</span>${r[1]}${r[4]?'<span class="badge">Action needed</span>':''}</span></td><td>${r[2]}</td><td>${r[3]}</td>
+    <td><span class="kebab"><button aria-label="Actions for ${r[1]}" ${r[5]?`onclick="event.stopPropagation();this.parentNode.classList.toggle('open')"`:'disabled title="Prototype: use the Egypt row"'}>⋮</button>
+    ${r[5]?`<span class="kmenu"><button onclick="openWizard('view')">View</button><button onclick="openWizard('edit')">Edit</button></span>`:''}</span></td></tr>`).join('');
+  document.getElementById('lfoot').textContent = egypt ? '' : 'Egypt isn’t set up yet. Use Add Country to create it.';
+  try{ window.scrollTo(0,0); }catch(e){}
+}
+document.addEventListener('click',e=>{ document.querySelectorAll('.kebab.open').forEach(k=>{ if(!k.contains(e.target)) k.classList.remove('open'); });
+  if(!e.target.closest('#pp-proto')) document.getElementById('pp-proto').classList.remove('open'); });
+
+/* ===== Prototype menu (applies silently, no toast) ======================== */
+function scenario(key){
+  SCN=key; SAVED=null;
+  ['eg','off','new'].forEach(k=>document.getElementById('s-'+k).classList.toggle('on',k===key));
+  document.getElementById('pp-proto').classList.remove('open');
+  openList();
+}
+function ppGo(where){
+  document.getElementById('pp-proto').classList.remove('open');
+  if(where==='list') openList();
+  else if(where==='create') openWizard('create',2);
+  else if(where==='view') openWizard('view');
+  else openWizard('edit',2);
 }
 scenario('eg');
 </script>
