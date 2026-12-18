@@ -479,11 +479,11 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 .btnc{display:inline-flex;align-items:center;gap:6px;border:1px solid #c7d7fe;background:#eef4ff;color:#3538cd;border-radius:8px;padding:7px 12px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 .btnc:hover{background:#e0eaff}.btnc svg{width:18px;height:18px}
 
-/* sidebar fixed, step bar sticky when scrolling */
+/* sidebar fixed when scrolling (step bar scrolls with the page, Mai 18 Dec) */
 .side{position:sticky;top:0;height:100vh;align-self:flex-start;overflow-y:auto;box-sizing:border-box;z-index:5}
 .main{overflow:clip}
 .panel{overflow:clip}
-#wizard .stepper{position:sticky;top:0;z-index:20;border-radius:10px 10px 0 0}
+#wizard .stepper{border-radius:10px 10px 0 0}
 
 /* step bar = Figma "Progress step" (Admin DS) */
 .panel{border-radius:8px}
