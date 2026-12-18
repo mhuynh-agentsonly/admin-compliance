@@ -498,6 +498,11 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 #wizard .stepper .st.todo{opacity:.2;color:#1d2939}
 #wizard .stepper .st.todo .n{background:#f79009}
 #wizard .stepper button.st:hover{color:#b54708}
+
+/* example list sits on the card colour (Figma), required error = DS inline error */
+.tcard .eg{background:transparent!important}
+.tcard .row2{justify-content:space-between;text-align:left}
+.tcard .emsg2{font-size:14px;line-height:20px;color:#f04438;text-align:left}
 </style>
 </head>
 <body>
@@ -700,11 +705,11 @@ const VCARDS = [
   {key:'veriff', title:'Veriff – Onboarding instructions', limit:150,
    desc:'Write the instruction agents see on the “Verify your ID” screen (it replaces the first point, “Prepare a valid government-issued photo ID”) and in the “Verification Unsuccessful” message when their document can’t be verified.',
    eg:['Egypt → Only a passport or driver’s license is accepted. National IDs and other documents won’t work.'],
-   ph:'Enter the instruction agents will see', req:'Instruction is a required field'},
+   ph:'Enter the instruction agents will see', req:'This field is required.'},
   {key:'email', title:'Referral email – Identity verification', limit:1000,
    desc:'Write the identity verification text for the referral invitation email sent to agents in this country. It replaces the whole “Before you get started” paragraph.',
    eg:['Egypt → Before you get started: … have your physical passport or driver’s license ready … Accepted documents: For agents in Egypt, we can only accept…'],
-   ph:'Enter the identity verification text', req:'Identity verification text is a required field'}
+   ph:'Enter the identity verification text', req:'This field is required.'}
 ];
 const DCARDS = [
   {key:'gov', title:'Government ID', limit:DOC_LIMIT,
