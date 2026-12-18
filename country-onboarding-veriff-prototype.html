@@ -527,6 +527,122 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 
 .tcard textarea[data-fit]{resize:none;overflow:hidden;min-height:0}
 .tcard textarea[data-grow]{resize:vertical;min-height:108px;overflow-y:auto;max-height:none}
+
+/* ===== Steps 3–4 rebuilt to match Figma (Consent & Declaration 233, Preview Egypt; 18 Dec) ===== */
+#wizard .body{padding:40px 32px 0}
+#wizard .h2{margin:0;font-size:24px;line-height:31px;font-weight:500;color:#344054;letter-spacing:0}
+#wizard .sub{margin:8px 0 0;font-size:16px;line-height:21px;color:#101828}
+#wizard .foot{border-top:1px solid #e4e7ec;margin:40px 32px 0;padding:24px 0 32px}
+#wizard .next,#wizard .publish{min-width:128px;padding:12px 20px;font-size:16px;line-height:21px;font-weight:500;border-radius:8px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+
+#pane3 .s3{margin-top:48px;max-width:640px;display:flex;flex-direction:column;gap:64px}
+#pane3 .doc{display:flex;flex-direction:column;gap:24px}
+#pane3 .doc h3{margin:0;font-size:18px;line-height:23px;font-weight:700;color:#344054}
+#pane3 .note{margin:8px 0 0;font-size:14px;line-height:20px;color:#101828}
+#pane3 .note p{margin:0}
+#pane3 .note ul{margin:14px 0 0;padding-left:21px}
+#pane3 .note li{margin:0}
+#pane3 .crow{padding:8px 0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+#pane3 .lbl{display:block;margin:0;font-size:14px;line-height:20px;font-weight:500;color:#344054}
+#pane3 .rep{align-self:stretch;display:flex;flex-direction:column;gap:8px}
+#pane3 .rep .ri{display:flex;gap:8px;align-items:flex-start;margin:0}
+#pane3 .rep .w{flex:1;min-width:0}
+#pane3 .inp{width:100%;box-sizing:border-box;margin:0;display:block;border:1px solid #d0d5dd;border-radius:8px;background:#fff;
+  padding:9px 14px;font-family:inherit;font-size:16px;line-height:21px;color:#101828;box-shadow:0 1px 2px rgba(16,24,40,.05);resize:none;overflow:hidden}
+#pane3 textarea.inp{min-height:41px}
+#pane3 .inp:focus{outline:none;border-color:#a4bcfd;box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 4px #e0eaff}
+#pane3 .err .inp,#pane3 .fl2.err .inp{border-color:#fda29b}
+#pane3 .err .inp:focus{box-shadow:0 1px 2px rgba(16,24,40,.05),0 0 0 4px #fee4e2}
+#pane3 .inp:disabled{background:#f9fafb;color:#667085}
+#pane3 .c{margin:0;text-align:right;font-size:14px;line-height:20px;color:#667085}
+#pane3 .err .c,#pane3 .fl2.err .c{color:#d92d20}
+#pane3 .e{margin:0;font-size:14px;line-height:20px;color:#d92d20}
+#pane3 .fl2{display:flex;flex-direction:column;gap:6px}
+#pane3 .fl2 .c{margin-top:-6px}
+#pane3 #instr{height:134px;min-height:134px;resize:vertical;overflow:auto}
+#pane3 .del{flex:0 0 36px;width:36px;height:36px;margin:2px 0 0;padding:8px;border:0;border-radius:8px;background:none;color:#b42318;
+  display:flex;align-items:center;justify-content:center;cursor:pointer}
+#pane3 .del:hover{background:#fef3f2}
+#pane3 .del svg{width:20px;height:20px;stroke-width:2}
+#pane3 .add{display:inline-flex;align-items:center;gap:8px;padding:0;margin:0;border:0;background:none;border-radius:4px;
+  font-family:inherit;font-size:16px;line-height:21px;font-weight:500;color:#444ce7;cursor:pointer}
+#pane3 .add:hover:not(:disabled){background:none;color:#3538cd}
+#pane3 .add svg{width:20px;height:20px;stroke-width:2;fill:none;stroke-linecap:round}
+#pane3 .xbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;font-family:inherit;
+  font-size:16px;line-height:21px;font-weight:500;color:#344054;cursor:pointer}
+#pane3 .xbtn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#pane3 .xbtn.open svg{transform:rotate(180deg)}
+#pane3 .xbox2{margin-top:16px;background:#f9fafb;padding:16px 16px 20px;display:flex;flex-direction:column;gap:40px}
+#pane3 .xbox2[hidden]{display:none}
+#pane3 .xrow2{display:flex;flex-direction:column;gap:16px}
+#pane3 .xrow2 .t{font-size:16px;line-height:21px;font-weight:500;color:#101828}
+#pane3 .xq2{background:#fff;border-left:2px solid #444ce7;padding:8px 8px 8px 12px;font-size:14px;line-height:20px;font-weight:500;color:#101828}
+#pane3 .xq2 p{margin:0}
+#pane3 .xq2 p+p{margin-top:14px}
+
+.pv .pvw{display:flex;flex-direction:column;gap:48px}
+.pv hr.pd{border:0;height:1px;background:#e4e7ec;margin:0}
+.pv .ps{display:flex;flex-direction:column;gap:40px}
+.pv .ps h3{margin:0;font-size:24px;line-height:31px;font-weight:500;color:#344054}
+.pv .ps .st{display:flex;flex-direction:column;gap:4px}
+.pv .ps .st p{margin:0;font-size:16px;line-height:21px;color:#101828}
+.pv .pg>h4,.pv .pdoc>h4,.pv .prh>h4{margin:0;font-size:18px;line-height:23px;font-weight:700;color:#344054}
+.pv .pg{max-width:640px;display:flex;flex-direction:column;gap:24px}
+.pv .pg.pad{padding-bottom:24px}
+.pv .pg2{display:grid;grid-template-columns:repeat(2,minmax(0,308px));gap:24px}
+.pv .pf{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pv .pf label{font-size:14px;line-height:20px;font-weight:500;color:#344054}
+.pv .pb{height:41px;box-sizing:border-box;display:flex;align-items:center;gap:8px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;
+  padding:0 14px;font-size:16px;line-height:21px;color:#667085;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.pv .pb .v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv .pb svg{width:20px;height:20px;flex:none;stroke:#667085;stroke-width:1.67;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pv .pb .fl{font-size:16px;line-height:1;flex:none;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.pv .pdoc{display:flex;flex-direction:column;gap:16px}
+.pv .pq{background:#f9fafb;border-left:2px solid #444ce7;padding:16px 20px;display:flex;flex-direction:column;gap:16px;
+  font-size:16px;line-height:21px;color:#101828}
+.pv .pq p{margin:0}
+.pv .pq ul{margin:0;padding-left:24px}
+.pv .pq .ml p+p{margin-top:21px}
+.pv .prh{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.pv .btnc{display:inline-flex;align-items:center;gap:8px;flex:none;background:#fff;border:1px solid #6172f3;color:#444ce7;border-radius:8px;
+  padding:7px 12px;font-family:inherit;font-size:14px;line-height:20px;font-weight:500;box-shadow:0 1px 2px rgba(16,24,40,.05);cursor:pointer}
+.pv .btnc:hover{background:#eef4ff}
+.pv .btnc svg{width:20px;height:20px}
+.pv .pups{display:flex;flex-direction:column;gap:40px}
+.pv .pup{max-width:640px;display:flex;flex-direction:column;gap:4px}
+.pv .pup .q{font-size:14px;line-height:20px;font-weight:500;color:#344054}
+.pv .pup .n{font-size:14px;line-height:20px;color:#344054}
+.pv .pdz{border:1px solid #e4e7ec;border-radius:8px;background:#fff;padding:16px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.pv .pdz .ic{width:40px;height:40px;box-sizing:border-box;border-radius:50%;background:#f2f4f7;border:6px solid #f9fafb;display:flex;align-items:center;justify-content:center}
+.pv .pdz .ic svg{width:20px;height:20px;stroke:#475467;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.pv .pdz .tt{display:flex;flex-direction:column;gap:4px}
+.pv .pdz .t{font-size:14px;line-height:20px;color:#667085}
+.pv .pdz .t b{color:#444ce7;font-weight:500}
+.pv .pdz .m{font-size:12px;line-height:16px;color:#667085}
+.pv .pdecl{gap:24px}
+.pv .pdecl .in{font-weight:500}
+.pv .prs{display:flex;flex-direction:column;background:#fff}
+.pv .pr{display:flex;align-items:center;gap:12px;padding:8px 0}
+.pv .pr:nth-child(odd){background:#f2f4f7}
+.pv .pr .s{flex:1;min-width:0;position:relative;padding-left:24px}
+.pv .pr .s::before{content:"•";position:absolute;left:9px}
+.pv .pr .yn{flex:none;display:flex;gap:16px}
+.pv .pr .yn span{width:80px;display:flex;align-items:center;gap:12px;padding:10px 0}
+.pv .pr .yn i{width:16px;height:16px;box-sizing:border-box;border:1px solid #d0d5dd;border-radius:8px;background:#fff}
+.pv .vframe{max-width:1000px;border:1px solid #cfd4db;border-radius:12px;background:#f2f4f7}
+.pv .vcrop{padding:47px 24px;background:transparent}
+.pv .vc-items{gap:14px}.pv .vc-it{line-height:23px}
+.pv .vm .ytg{margin-top:0}
+/* Veriff replicas: offsets measured against the Figma crops (card 592×586, modal 540×526) */
+.pv .vc .ytg .yt{line-height:23px;padding:2px 6px}
+.pv .vc-it .ytg{margin-top:-33px}
+.pv .vc-consent{line-height:16px}
+.pv .vc-btn{line-height:21px;padding:11px 20px}
+.pv .vm{padding-top:22px}
+.pv .vm .ytg .yt{line-height:21px;padding:2px 6px}
+.pv .vm-act{padding-top:16px;padding-bottom:0}
+.pv .vm-btn{line-height:21px;padding:10px 18px}
+.pv .vm-pow{padding:21px 0 43px}
 </style>
 </head>
 <body>
@@ -647,29 +763,31 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
       <!-- Step 3: Consent & Declaration -->
       <div class="body" id="pane3" hidden>
         <h2 class="h2">Consent &amp; Declaration</h2>
-        <div class="grp" style="margin-top:22px">
-          <h3>Background Check Consent</h3>
-          <p class="note">Please enter the list of checks included in your country’s background screening.<br>Each check should be written as a separate bullet point.</p>
-          <div class="lbl" style="margin-top:0">Background check items</div>
-          <div class="rep" id="checks"></div>
-          <button class="add" onclick="addItem('checks')"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Add Background Check Item</button>
-          <div class="lbl">Check span number of year (Optional)</div>
-          <div class="plain"><input id="span" inputmode="numeric" oninput="S.span=this.value.replace(/\D/g,'');this.value=S.span;gate()"></div>
-        </div>
-        <div class="grp" style="margin-top:34px">
-          <h3>Criminal History Declaration</h3>
-          <p class="note" style="margin-bottom:4px">Please enter the instructions and statements for your country’s criminal history declaration.</p>
-          <ul class="blt"><li>Instructions: 1–2 sentences explaining what the applicant should do.</li><li>Statements: each offense category should be written as a separate bullet point.</li></ul>
-          <div class="lbl">Instructions</div>
-          <div class="plain" id="instrWrap"><textarea id="instr" oninput="setInstr(this.value)"></textarea><div class="c" id="instrC"></div></div>
-          <div class="lbl">Statements</div>
-          <div class="rep" id="stmts"></div>
-          <button class="add" onclick="addItem('stmts')"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Add Statement</button>
-          <div><button class="exp" id="expBtn" onclick="this.classList.toggle('open');document.getElementById('expBox').hidden=!this.classList.contains('open')">Criminal History Declaration example <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button></div>
-          <div class="pvquote" id="expBox" hidden style="margin-top:8px">
-            <p><b>Instructions:</b> Please indicate whether you have been convicted of any of the following offenses under Greek law or equivalent foreign laws. A background check will be conducted to verify your response.</p>
-            <ul><li>Financial: Fraud (Estafa), Embezzlement, Identity Theft, Money Laundering</li><li>Electronic: Cybercrime, Computer Misuse, Credit Card Fraud</li></ul>
-          </div>
+        <div class="s3">
+          <section class="doc">
+            <div><h3>Background Check Consent</h3>
+              <p class="note">Please enter the list of checks included in your country’s background screening. Each check should be written as a separate bullet point.</p></div>
+            <div class="crow"><div class="lbl">Background check items</div>
+              <div class="rep" id="checks"></div>
+              <button class="add" onclick="addItem('checks')"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Add Background Check Item</button></div>
+            <div class="fl2"><label class="lbl" for="span">Check span number of year (Optional)</label>
+              <input id="span" class="inp" inputmode="numeric" oninput="S.span=this.value.replace(/\D/g,'');this.value=S.span;gate()"></div>
+          </section>
+          <section class="doc">
+            <div><h3>Criminal History Declaration</h3>
+              <div class="note"><p>Please enter the instructions and statements for your country’s criminal history declaration.</p>
+                <ul><li>Instructions: 1–2 sentences explaining what the applicant should do.</li><li>Statements: each offense category should be written as a separate bullet point.</li></ul></div></div>
+            <div class="fl2" id="instrWrap"><label class="lbl" for="instr">Instructions</label>
+              <textarea id="instr" class="inp" oninput="setInstr(this.value)"></textarea><div class="c" id="instrC"></div></div>
+            <div class="crow"><div class="lbl">Statements</div>
+              <div class="rep" id="stmts"></div>
+              <button class="add" onclick="addItem('stmts')"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="M12 5v14M5 12h14"/></svg>Add Statement</button></div>
+            <div><button class="xbtn" id="expBtn" onclick="this.classList.toggle('open');document.getElementById('expBox').hidden=!this.classList.contains('open')">Criminal History Declaration example <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div class="xbox2" id="expBox" hidden>
+                <div class="xrow2"><div class="t">Instruction:</div><div class="xq2"><p>Please indicate whether you have been convicted of any of the following offenses under local law or equivalent foreign laws. A background check will be conducted to verify your response.</p></div></div>
+                <div class="xrow2"><div class="t">Statements:</div><div class="xq2"><p>Financial: Fraud, Embezzlement, Identity Theft, Money Laundering</p><p>Electronic: Computer Misuse, Cybercrime, Credit Card Fraud</p><p>Safety: Violent Crimes, Drug Trafficking/Sale, Human Trafficking, Weapons Offences</p><p>Other Serious Offences: Domestic Violence, Drug Possession, Sexual Assault</p><p>Other: Any indictable or serious convictions not listed above</p></div></div>
+              </div></div>
+          </section>
         </div>
       </div>
 
@@ -757,10 +875,10 @@ const EGYPT = {
   ids:['National ID Number (الرقم القومي)'],
   on:{veriff:true, email:true, gov:true, police:true},
   txt:{veriff:EG_VERIFF, email:EG_EMAIL, gov:'Upload the front & back of your Egyptian National ID card', police:'Upload a screenshot of your criminal record certificate or police clearance document'},
-  checks:['Identity verification (based on government-issued ID)','Egyptian Criminal Record Check (Fish wa Tashbih)','Global Sanctions and Watchlist Check'],
+  checks:['Identity verification (based on government-issued ID)','Egyptian Criminal Record Check (Fish wa Tashbih)','Sex Offender Registry Check (if applicable)','Global Sanctions and Watchlist Check'],
   span:'7',
   instr:'Please indicate whether you have been convicted of any of the following offenses under Egyptian law or equivalent foreign laws. A background check will be conducted to verify your response.',
-  stmts:['Financial: Fraud, Embezzlement, Identity Theft, Money Laundering','Electronic: Cybercrime, Computer Misuse, Credit Card Fraud','Safety: Violent Crimes, Drug Trafficking/Sale, Human Trafficking, Stalking, Firearms and Weapons Violations','Other: Any other criminal convictions of a serious nature not listed above']
+  stmts:['Financial: Fraud, Embezzlement, Identity Theft, Money Laundering','Electronic: Cybercrime, Computer Misuse, Credit Card Fraud','Safety: Violent Crimes, Drug Trafficking/Sale, Human Trafficking, Stalking, Firearms and Weapons Violations','Other Serious Offences: Domestic Violence, Disorderly Conduct, Drug Possession (beyond personal use), False Statements, Public Indecency, Sexual Assault / Sexual Crimes, Child Pornography Possession or Distribution','Other: Any other criminal convictions of a serious nature not listed above']
 };
 const PRESETS = {
   eg: EGYPT,
@@ -772,7 +890,7 @@ const PRESETS = {
 let S, maxStep = 1;
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
-const TRASH = '<svg viewBox="0 0 24 24" stroke="currentColor"><path d="M4 7h16M10 7V5h4v2M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>';
+const TRASH = '<svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6v-.8c0-1.12 0-1.68-.218-2.108a2 2 0 0 0-.874-.874C14.48 2 13.92 2 12.8 2h-1.6c-1.12 0-1.68 0-2.108.218a2 2 0 0 0-.874.874C8 3.52 8 4.08 8 5.2V6m2 5.5v5m4-5v5M3 6h18m-2 0v11.2c0 1.68 0 2.52-.327 3.162a3 3 0 0 1-1.311 1.311C16.72 22 15.88 22 14.2 22H9.8c-1.68 0-2.52 0-3.162-.327a3 3 0 0 1-1.311-1.311C5 19.72 5 18.88 5 17.2V6"/></svg>';
 
 /* ===== Step 1 ============================================================ */
 function renderAddr(){
@@ -892,18 +1010,22 @@ function setTxt(key,v){ S.txt[key]=v; paintCard(key); }
 /* ===== Step 3 ============================================================ */
 function renderRep(id){
   const list=S[id], lim = id==='checks'?CHECK_LIMIT:STMT_LIMIT, msg = id==='checks'?'Background check item is a required field':'Statement is a required field';
-  document.getElementById(id).innerHTML = list.map((v,i)=>{
+  const el=document.getElementById(id);
+  el.innerHTML = list.map((v,i)=>{
     const over=v.length>lim, bad=over||(v.trim()===''&&(S.repTouched[id]||[])[i]);
-    return `<div class="ri"><div class="w ${bad?'err':''}"><input value="${esc(v)}" oninput="setRep('${id}',${i},this.value)" onblur="(S.repTouched['${id}']=S.repTouched['${id}']||[])[${i}]=true;renderRep('${id}')">
+    return `<div class="ri"><div class="w ${bad?'err':''}"><textarea class="inp" rows="1" ${MODE==='view'?'disabled':''} onkeydown="if(event.key==='Enter')event.preventDefault()" oninput="setRep('${id}',${i},this.value);autoH(this)" onblur="(S.repTouched['${id}']=S.repTouched['${id}']||[])[${i}]=true;renderRep('${id}')">${esc(v)}</textarea>
       ${v.length?`<div class="c">${v.length}/${lim}</div>`:''}${bad?`<div class="e">${over?'Exceeds '+lim+' character maximum by '+(v.length-lim)+'.':msg}</div>`:''}</div>
-      ${list.length>1?`<button class="del" onclick="S['${id}'].splice(${i},1);renderRep('${id}');gate()" aria-label="Remove">${TRASH}</button>`:''}</div>`;
+      ${i>0?`<button class="del" onclick="S['${id}'].splice(${i},1);renderRep('${id}');gate()" aria-label="Remove">${TRASH}</button>`:''}</div>`;
   }).join('');
+  el.querySelectorAll('textarea').forEach(autoH);
 }
+/* Repeater fields wrap like the DS Input field in Figma: one line, growing with the text. */
+function autoH(t){ if(!t.offsetParent) return; t.style.height='auto'; t.style.height=(t.scrollHeight+2)+'px'; }
 function setRep(id,i,v){ S[id][i]=v; const lim=id==='checks'?CHECK_LIMIT:STMT_LIMIT; const w=document.querySelectorAll('#'+id+' .w')[i];
-  let c=w.querySelector('.c'); if(!c){ c=document.createElement('div'); c.className='c'; w.querySelector('input').after(c); }
+  let c=w.querySelector('.c'); if(!c){ c=document.createElement('div'); c.className='c'; w.querySelector('textarea').after(c); }
   c.textContent=v.length+'/'+lim; w.classList.toggle('err', v.length>lim); gate(); }
 function addItem(id){ if(S[id].some(v=>v.trim()==='')){ (S.repTouched[id]=S.repTouched[id]||[]); S[id].forEach((v,i)=>{ if(!v.trim()) S.repTouched[id][i]=true; }); renderRep(id); return; }
-  S[id].push(''); renderRep(id); const ins=document.querySelectorAll('#'+id+' input'); ins[ins.length-1].focus(); gate(); }
+  S[id].push(''); renderRep(id); const ins=document.querySelectorAll('#'+id+' textarea'); ins[ins.length-1].focus(); gate(); }
 function setInstr(v){ S.instr=v; document.getElementById('instrC').textContent=v.length+'/'+INSTR_LIMIT;
   document.getElementById('instrWrap').classList.toggle('err', v.length>INSTR_LIMIT); gate(); }
 
@@ -942,6 +1064,7 @@ function goStep(n){
   if(n===4) document.getElementById('pane4').innerHTML = previewHTML();
   renderStepper(); gate();
   document.querySelectorAll('#pane'+n+' textarea[data-grow],#pane'+n+' textarea[data-fit]').forEach(fitTA);
+  if(n===3) document.querySelectorAll('#pane3 .rep textarea').forEach(autoH);
   try{ window.scrollTo(0,0); }catch(e){}
 }
 function next(){
@@ -958,67 +1081,60 @@ function publish(){ SAVED=clone(S); SAVED.updated=TODAY; if(!SAVED.created) SAVE
 /* ===== Step 4: Preview =================================================== */
 function previewHTML(){
   const CHEV='<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>';
-  const CAL='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
-  const UPIC='<svg viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>';
-  const box=(label,text,o)=>{o=o||{};return `<div class="pvf"><label>${esc(label)}</label><div class="pvbox">${o.lead||''}<span class="val${o.set?' set':''}">${esc(text)}</span>${o.trail||''}</div></div>`;};
-  const agent=(l,o)=>box(l,'Agent’s '+l,o);
+  const CAL='<svg viewBox="0 0 24 24"><path d="M21 10H3m13-8v4M8 2v4m-.2 16h8.4c1.68 0 2.52 0 3.162-.327a3 3 0 0 0 1.311-1.311C21 19.72 21 18.88 21 17.2V8.8c0-1.68 0-2.52-.327-3.162a3 3 0 0 0-1.311-1.311C18.72 4 17.88 4 16.2 4H7.8c-1.68 0-2.52 0-3.162.327a3 3 0 0 0-1.311 1.311C3 6.28 3 7.12 3 8.8v8.4c0 1.68 0 2.52.327 3.162a3 3 0 0 0 1.311 1.311C5.28 22 6.12 22 7.8 22Z"/></svg>';
+  const UPIC='<svg viewBox="0 0 24 24"><path d="M21 15v1.2c0 1.68 0 2.52-.327 3.162a3 3 0 0 1-1.311 1.311C18.72 21 17.88 21 16.2 21H7.8c-1.68 0-2.52 0-3.162-.327a3 3 0 0 1-1.311-1.311C3 18.72 3 17.88 3 16.2V15m14-7-5-5m0 0L7 8m5-5v12"/></svg>';
+  const MAIL='<svg viewBox="0 0 20 20" fill="none"><path d="M1.67 5.83 8.47 10.6c.55.39.83.58 1.13.66.27.07.55.07.82 0 .3-.08.58-.27 1.13-.66l6.8-4.77M5.67 16.67h8.66c1.4 0 2.1 0 2.64-.28.47-.24.85-.62 1.1-1.09.27-.53.27-1.23.27-2.63V7.33c0-1.4 0-2.1-.27-2.63a2.5 2.5 0 0 0-1.1-1.1c-.53-.27-1.23-.27-2.64-.27H5.67c-1.4 0-2.1 0-2.64.28-.47.24-.85.62-1.1 1.09-.27.53-.27 1.23-.27 2.63v5.34c0 1.4 0 2.1.28 2.63.24.47.62.85 1.09 1.1.53.27 1.23.27 2.63.27Z" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const fld=(label,text,o)=>{o=o||{};return `<div class="pf"><label>${esc(label)}</label><div class="pb">${o.lead||''}<span class="v">${esc(text)}</span>${o.trail||''}</div></div>`;};
+  const agent=(l,o)=>fld(l,'Agent’s '+l,o);
   const addrRows=ADDR_SLOTS.map((s,i)=>({l:(S.addr[i]||'').trim(),i})).filter(a=>a.l).map(a=>agent(a.l,a.i===0?{trail:CHEV}:{})).join('');
   const idRows=S.ids.filter(v=>v.trim()).map(v=>agent(v)).join('');
   const ups=[S.on.gov&&S.txt.gov, S.on.police&&S.txt.police].filter(Boolean);
-
   const vOn=S.on.veriff && S.txt.veriff.trim();
   const eOn=S.on.email && S.txt.email.trim();
+  const C=esc(S.country);
 
-  return `
-    <h2 class="h2">Preview</h2>
-    <p class="sub">Preview of how the onboarding flow appears to agents in the Agent Portal based on your setup.</p>
-    <div class="rule"></div>
+  return `<div class="pvw">
+    <div><h2 class="h2">Preview</h2>
+      <p class="sub">Preview of how the onboarding flow appears to agents in the Agent Portal based on your setup.</p></div>
+    <hr class="pd">
 
-    <h3 class="pvh">Personal Info</h3>
-    <div class="pvform">
-      <div class="pvgrid2">${box('First name','Agent’s first name')}${box('Last name','Agent’s last name')}
-        ${box('Date of Birth','Agent’s Date of Birth',{lead:CAL})}${box('Country',S.country,{lead:`<span class="fl">${S.flag}</span>`,trail:CHEV,set:true})}</div>
-      <div class="pvgrid2" style="margin-top:12px">${box('Phone','Agent’s Phone')}</div>
-      <div class="pvsub">Address for ${esc(S.country)}</div><div class="pvstack">${addrRows}</div>
-      <div class="pvsub">Identification for ${esc(S.country)}</div><div class="pvstack">${idRows}</div>
-    </div>
+    <section class="ps"><h3>Personal Info</h3>
+      <div class="pg pad"><div class="pg2">${fld('First name','Agent’s first name')}${fld('Last name','Agent’s last name')}
+        ${fld('Date of Birth','Agent’s Date of Birth',{lead:CAL})}${fld('Country',S.country,{lead:`<span class="fl">${S.flag}</span>`,trail:CHEV})}
+        ${fld('Phone','Agent’s Phone')}</div></div>
+      ${addrRows?`<div class="pg pad"><h4>Address for ${C}</h4>${addrRows}</div>`:''}
+      ${idRows?`<div class="pg" style="gap:40px"><h4>Identification for ${C}</h4><div class="pg">${idRows}</div></div>`:''}
+    </section>
+    <hr class="pd">
 
-    <div class="rule"></div>
-    ${(vOn||eOn)?`<h3 class="pvh">Identity verification (Veriff)</h3>
-    <p class="pvlead">Agents in ${esc(S.country)} see your custom text instead of the default.</p>
-    ${vOn?`<div class="pvsub" style="margin-top:0">“Verify your ID” screen in the Agent Portal (view only)</div>
-    <p class="pvlead">Your instruction replaces the first point.</p>
-    ${veriffScreen(S.txt.veriff)}
-    <div class="pvsub">“Verification Unsuccessful” message in the Agent Portal (view only)</div>
-    <p class="pvlead">Your instruction is added after the default message when the agent’s document can’t be verified.</p>
-    ${veriffFail(S.txt.veriff)}`:''}
-    ${eOn?`<div class="pvhd"><div class="pvsub">Referral invitation email</div><button class="btnc" onclick="openMail()"><svg viewBox="0 0 20 20" fill="none"><path d="M1.67 5.83 8.47 10.6c.55.39.83.58 1.13.66.27.07.55.07.82 0 .3-.08.58-.27 1.13-.66l6.8-4.77M5.67 16.67h8.66c1.4 0 2.1 0 2.64-.28.47-.24.85-.62 1.1-1.09.27-.53.27-1.23.27-2.63V7.33c0-1.4 0-2.1-.27-2.63a2.5 2.5 0 0 0-1.1-1.1c-.53-.27-1.23-.27-2.64-.27H5.67c-1.4 0-2.1 0-2.64.28-.47.24-.85.62-1.1 1.09-.27.53-.27 1.23-.27 2.63v5.34c0 1.4 0 2.1.28 2.63.24.47.62.85 1.09 1.1.53.27 1.23.27 2.63.27Z" stroke="currentColor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/></svg>View full email</button></div>
-    <p class="pvlead">Your text replaces the default “Before you get started” paragraph.</p>
-    <div class="mail">
-      <p class="mh">You’ve been invited!</p>
-      <p class="fade">Hey Salma, your friend {Parent name} just invited you to Agents Only and will be your referrer. …</p>
-      <div class="hl">${mailParas(S.txt.email)}</div>
-      <p class="fade"><b class="fade">How to get started:</b> …</p>
-    </div>
-`:''}
-    <div class="rule"></div>`:''}
-    <div class="rule"></div>
-    <h3 class="pvh">Verification</h3>
-    ${ups.map(q=>`<div class="pvup"><div class="q">${esc(q)}</div><div class="n">You may upload front and back separately or combine them into one file.</div>
-      <div class="pvdz"><div class="ic">${UPIC}</div><div class="t"><b>Click to upload</b> or drag and drop</div><div class="m">PNG or JPG (max. 3MB)</div></div></div>`).join('')}
+    ${(vOn||eOn)?`<section class="ps"><div class="st"><h3>Identity verification (Veriff)</h3><p>Agents in ${C} see your custom text instead of the default.</p></div>
+      ${vOn?`<div class="pdoc"><h4>“Verify your ID” screen in the Agent Portal (view only)</h4>${veriffScreen(S.txt.veriff)}</div>
+      <div class="pdoc"><h4>“Verification Unsuccessful” message in the Agent Portal (view only)</h4>${veriffFail(S.txt.veriff)}</div>`:''}
+      ${eOn?`<div class="pdoc"><div class="prh"><h4>Referral invitation email</h4><button class="btnc" onclick="openMail()">${MAIL}View full email</button></div>
+        <div class="pq"><div class="ml">${plainParas(S.txt.email)}</div></div></div>`:''}
+    </section>
+    <hr class="pd">`:''}
 
-    <div class="rule"></div>
-    <h3 class="pvh">Consent &amp; Declaration</h3>
-    <div class="pvsub" style="margin-top:0">Background Check Consent</div>
-    <div class="pvquote"><p>We perform a comprehensive background check consisting of:</p>
-      <ul>${S.checks.filter(c=>c.trim()).map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
-      ${S.span?`<p style="margin-top:10px">The check typically covers the last ${esc(S.span)} years.</p>`:''}</div>
-    <div class="pvsub">Criminal History Declaration</div>
-    <div class="pvdecl"><div class="intro">${esc(S.instr)}</div>
-      ${S.stmts.filter(t=>t.trim()).map(t=>`<div class="r"><span class="s">&bull;&nbsp; ${esc(t)}</span><span class="yn"><span><i></i>Yes</span><span><i></i>No</span></span></div>`).join('')}</div>
+    <section class="ps"><h3>Verification</h3>
+      <div class="pups">${ups.map(q=>`<div class="pup"><div><div class="q">${esc(q)}</div><div class="n">You may upload front and back separately or combine them into one file.</div></div>
+        <div class="pdz"><span class="ic">${UPIC}</span><div class="tt"><div class="t"><b>Click to upload</b> or drag and drop</div><div class="m">PNG or JPG (max. 3MB)</div></div></div></div>`).join('')}</div>
+    </section>
+    <hr class="pd">
 
-      `;
+    <section class="ps"><h3>Consent &amp; Declaration</h3>
+      <div class="pdoc"><h4>Background Check Consent</h4>
+        <div class="pq"><div><p>We perform a comprehensive background check consisting of:</p>
+          <ul>${S.checks.filter(c=>c.trim()).map(c=>`<li>${esc(c)}</li>`).join('')}</ul></div>
+          ${S.span?`<p>The check typically covers the last ${esc(S.span)} years.</p>`:''}</div></div>
+      <div class="pdoc"><h4>Criminal History Declaration</h4>
+        <div class="pq pdecl"><p class="in">${esc(S.instr)}</p>
+          <div class="prs">${S.stmts.filter(t=>t.trim()).map(t=>`<div class="pr"><span class="s">${esc(t)}</span><span class="yn"><span><i></i>Yes</span><span><i></i>No</span></span></div>`).join('')}</div></div></div>
+    </section>
+  </div>`;
 }
+
+/* Admin text → plain paragraphs, as in the Preview quote (no bold, blank line between paragraphs). */
+function plainParas(t){ return t.split(/\n\s*\n/).filter(x=>x.trim()).map(x=>`<p>${esc(x).replace(/\n/g,'<br>')}</p>`).join(''); }
 
 /* Admin text → email paragraphs; a short lead-in ending in a colon is shown bold, like the email template. */
 function mailParas(t){ return t.split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{ const m=x.match(/^([^:\n]{1,40}:)([\s\S]*)$/);
@@ -1026,7 +1142,7 @@ function mailParas(t){ return t.split(/\n\s*\n/).filter(x=>x.trim()).map(x=>{ co
 
 /* Agent Portal "Verify your ID" screen — view-only replica for the Preview (frontend only, nothing is clickable). */
 function veriffScreen(first){
-  return `<div class="vframe" aria-label="Agent Portal preview, view only"><span class="vtag">View only</span><div class="vcrop">
+  return `<div class="vframe" aria-label="Agent Portal preview, view only"><div class="vcrop">
     <div class="vc">
       <div class="vc-head"><img src="media/veriff-logo.svg" alt="veriff" width="123" height="34"><p>Agents Only would like to confirm your identity through a process powered by Veriff.</p></div>
       <div class="vc-body"><div class="vc-items"><span class="vc-line"></span>
@@ -1041,7 +1157,7 @@ function veriffScreen(first){
 }
 
 function veriffFail(extra){
-  return `<div class="vframe" aria-label="Agent Portal preview, view only"><span class="vtag">View only</span><div class="vcrop">
+  return `<div class="vframe" aria-label="Agent Portal preview, view only"><div class="vcrop">
     <div class="vm"><img src="media/veriff-logo.svg" alt="veriff" width="123" height="34">
       <div class="vm-txt"><span class="vm-ic"><svg viewBox="0 0 28 28" fill="none"><path d="M14 10.5v4.67m0 4.66h.01M12.01 4.5 2.4 21.1a2.33 2.33 0 0 0 2 3.5h19.2a2.33 2.33 0 0 0 2-3.5L15.99 4.5a2.33 2.33 0 0 0-3.98 0Z" stroke="#DC6803" stroke-width="2.33" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         <h4>Verification Unsuccessful</h4>
