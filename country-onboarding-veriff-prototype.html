@@ -485,12 +485,17 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 
       <!-- Step 2: Verification -->
       <div class="body" id="pane2" hidden>
-        <h2 class="h2">Identity verification (Veriff)</h2>
-        <p class="secnote">Customize what agents in this country see about accepted ID documents. This changes the displayed text only. It doesn’t change which documents Veriff accepts.</p>
-        <div id="veriffCards"></div>
-        <div class="rule"></div>
-        <h2 class="h2" style="margin-bottom:18px">Verification document</h2>
-        <div id="docCards"></div>
+        <h2 class="h2">Verification</h2>
+        <p class="sub">Set up what agents in this country see and upload in the Verification step.</p>
+        <div class="grp" style="margin-top:40px">
+          <h3>Identity verification (Veriff)</h3>
+          <p class="note">Customize what agents in this country see about accepted ID documents. This changes the displayed text only. It doesn’t change which documents Veriff accepts.</p>
+          <div id="veriffCards"></div>
+        </div>
+        <div class="grp" style="margin-top:48px">
+          <h3 style="margin-bottom:14px">Verification document</h3>
+          <div id="docCards"></div>
+        </div>
       </div>
 
       <!-- Step 3: Consent & Declaration -->
@@ -776,10 +781,20 @@ function previewHTML(){
     </div>
 
     <div class="rule"></div>
-    <h3 class="pvh">Identity verification (Veriff) <span class="tag ${vOn?'cu':'df'}">${vOn?'Customized':'Default'}</span></h3>
-    <p class="pvlead">${vOn?'This is the “Verify your ID” screen agents see in the Agent Portal. Your instruction replaces the first point.':'This is the default “Verify your ID” screen agents see in the Agent Portal.'}</p>
-    ${veriffScreen(vOn?S.txt.veriff:'Prepare a valid government-issued photo ID')}
-
+    ${(vOn||eOn)?`<h3 class="pvh">Identity verification (Veriff)</h3>
+    <p class="pvlead">Agents in ${esc(S.country)} see your custom text instead of the default.</p>
+    ${vOn?`<div class="pvsub" style="margin-top:0">“Verify your ID” screen in the Agent Portal (view only)</div>
+    <p class="pvlead">Your instruction replaces the first point.</p>
+    ${veriffScreen(S.txt.veriff)}`:''}
+    ${eOn?`<div class="pvsub">Referral invitation email</div>
+    <p class="pvlead">Your text replaces the default “Before you get started” paragraph.</p>
+    <div class="mail">
+      <p class="mh">You’ve been invited!</p>
+      <p class="fade">Hey Salma, your friend {Parent name} just invited you to Agents Only and will be your referrer. …</p>
+      <div class="hl">${mailParas(S.txt.email)}</div>
+      <p class="fade"><b class="fade">How to get started:</b> …</p>
+    </div>`:''}
+    <div class="rule"></div>`:''}
     <div class="rule"></div>
     <h3 class="pvh">Verification</h3>
     ${ups.map(q=>`<div class="pvup"><div class="q">${esc(q)}</div><div class="n">You may upload front and back separately or combine them into one file.</div>
@@ -795,16 +810,7 @@ function previewHTML(){
     <div class="pvdecl"><div class="intro">${esc(S.instr)}</div>
       ${S.stmts.filter(t=>t.trim()).map(t=>`<div class="r"><span class="s">&bull;&nbsp; ${esc(t)}</span><span class="yn"><span><i></i>Yes</span><span><i></i>No</span></span></div>`).join('')}</div>
 
-    <div class="rule"></div>
-    <h3 class="pvh">Referral email <span class="tag ${eOn?'cu':'df'}">${eOn?'Customized':'Default'}</span></h3>
-    <p class="pvlead">${eOn?'Your text replaces the default “Before you get started” paragraph of the referral invitation email.':'Agents get the default referral invitation email.'}</p>
-    <div class="mail">
-      <p class="mh">You’ve been invited!</p>
-      <p class="fade">Hey Salma, your friend {Parent name} just invited you to Agents Only and will be your referrer. …</p>
-      ${eOn?`<div class="hl">${mailParas(S.txt.email)}</div>`:`<p><b>Before you get started:</b> Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have a government-issued ID ready. You’ll be guided through this step automatically when you sign up.</p>`}
-      <p class="fade"><b class="fade">How to get started:</b> …</p>
-    </div>
-  `;
+      `;
 }
 
 /* Admin text → email paragraphs; a short lead-in ending in a colon is shown bold, like the email template. */
