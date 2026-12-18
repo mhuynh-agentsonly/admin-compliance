@@ -501,6 +501,20 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 
 /* example list sits on the card colour (Figma), required error = DS inline error */
 .tcard .eg{background:transparent!important}
+/* one switch, two fields */
+.tcard.vid .vfld{margin-top:14px}
+.tcard.vid .fl{font-size:14px;font-weight:500;color:var(--ink);margin:0 0 6px}
+.tcard.vid .vfld .row2 .emsg2{visibility:hidden}
+.tcard.vid .vfld.err .emsg2{visibility:visible}
+.tcard.vid .vfld.err textarea{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,45,32,.12)}
+.tcard.vid .vfld.err .cnt{color:var(--red)}
+.tcard.vid .vdiv{border:0;border-top:1px solid #eaecf0;margin:20px 0 4px}
+/* Referral email example = Figma "Referral email example" (same as Criminal History Declaration example) */
+.xex{margin-top:12px}
+.xbox{margin-top:16px;background:#f9fafb;border-radius:10px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:40px}
+.xrow{display:flex;flex-direction:column;gap:16px}
+.xl{font-size:16px;line-height:24px;font-weight:500;color:#101828}
+.xq{background:#fff;border-left:2px solid #444ce7;padding:8px 8px 8px 12px;font-size:14px;line-height:20px;font-weight:500;color:#101828}
 .tcard .row2{justify-content:space-between;text-align:left}
 .tcard .emsg2{font-size:14px;line-height:20px;color:#f04438;text-align:left}
 
@@ -680,8 +694,8 @@ button.st:focus-visible{outline:2px solid var(--orange-ink);outline-offset:-2px}
 <!-- Prototype controls — not part of the product -->
 <div id="pp-proto"><div class="menu" role="menu">
   <div class="h">Egypt's Veriff settings</div>
-  <button type="button" role="menuitem" id="s-eg" onclick="event.stopPropagation();scenario('eg')">Customized (both on)<span class="tg"></span></button>
-  <button type="button" role="menuitem" id="s-off" onclick="event.stopPropagation();scenario('off')">Not customized (both off)<span class="tg"></span></button>
+  <button type="button" role="menuitem" id="s-eg" onclick="event.stopPropagation();scenario('eg')">Customized (switch on)<span class="tg"></span></button>
+  <button type="button" role="menuitem" id="s-off" onclick="event.stopPropagation();scenario('off')">Not customized (switch off)<span class="tg"></span></button>
   <button type="button" role="menuitem" id="s-new" onclick="event.stopPropagation();scenario('new')">Egypt not set up yet (Add Country starts empty)<span class="tg"></span></button>
   <div class="h">Add Country</div>
   <button type="button" role="menuitem" id="s-fill" onclick="event.stopPropagation();fillAll()">Fill all fields (Egypt sample)<span class="tg"></span></button>
@@ -704,12 +718,12 @@ const STEPS = ['Personal Info','Verification','Consent & Declaration','Preview']
 
 /* The two new settings. Limits copy the existing fields (150 instruction, 500 long text) — pending PO. */
 const VCARDS = [
-  {key:'veriff', title:'Veriff – Onboarding instructions', limit:150,
-   desc:'Write the instruction agents see on the “Verify your ID” screen (it replaces the first point, “Prepare a valid government-issued photo ID”) and in the “Verification Unsuccessful” message when their document can’t be verified.',
+  {key:'veriff', title:'“Verify your ID” screen and “Verification Unsuccessful” message', limit:150,
+   desc:'Replaces the first point on the “Verify your ID” screen (“Prepare a valid government-issued photo ID”) and is added to the “Verification Unsuccessful” message.',
    eg:['Egypt → Only a passport or driver’s license is accepted. National IDs and other documents won’t work.'],
    ph:'Enter the instruction agents will see', req:'This field is required.'},
-  {key:'email', title:'Referral email – Identity verification', limit:1000,
-   desc:'Write the identity verification text for the referral invitation email sent to agents in this country. It replaces the whole “Before you get started” paragraph.',
+  {key:'email', title:'Referral invitation email', limit:1000,
+   desc:'Replaces the whole “Before you get started” paragraph in the referral invitation email.',
    eg:['Egypt → Before you get started: … have your physical passport or driver’s license ready … Accepted documents: For agents in Egypt, we can only accept…'],
    ph:'Enter the identity verification text', req:'This field is required.'}
 ];
@@ -800,13 +814,49 @@ function cardHTML(c){
       <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
     </div></div>`;
 }
+/* Identity verification: ONE switch ("Custom ID document guidance") with two required texts.
+   S.on.veriff and S.on.email always move together. */
+const VID = {title:'Custom ID document guidance',
+  desc:'Replace the default text about ID documents in the Agent Portal and in the referral invitation email. Both texts are required when this is on.'};
+const EMAIL_EG = `<div class="xex"><button type="button" class="exp" onclick="this.classList.toggle('open');this.nextElementSibling.hidden=!this.classList.contains('open')">Referral email example <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+  <div class="xbox" hidden>
+    <div class="xrow"><div class="xl">Before you get started:</div><div class="xq">Verify your identity to keep Agents Only a safe and trusted platform for everyone. We require a quick identity check before you can access any projects. It only takes a couple of minutes—just have your physical passport or driver’s license ready. You’ll be guided through this step automatically when you sign up.</div></div>
+    <div class="xrow"><div class="xl">Accepted documents:</div><div class="xq">For agents in Egypt, we can only accept a passport or driver’s license for identity verification. National IDs and other documents won’t work. Use your phone to take a live photo of your actual passport or driver’s license—digital copies, such as scans, screenshots, or saved photos, won’t be accepted.</div></div>
+  </div></div>`;
+function vFieldBad(c){ const v=S.txt[c.key]||''; return S.on[c.key] && (v.length>c.limit || (v.trim()===''&&S.touched[c.key])); }
+function vFieldHTML(c){
+  const v=S.txt[c.key]||'', over=v.length>c.limit, grow=c.limit>150;
+  return `<div class="vfld ${vFieldBad(c)?'err':''}" id="fld-${c.key}">
+    <p class="fl">${c.title}</p><p class="ds">${c.desc}</p>
+    ${c.key==='veriff'?`<p class="egl">Example:</p><div class="eg"><ul>${c.eg.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:''}
+    <textarea rows="${grow?5:2}" ${grow?'data-grow ':''}placeholder="${c.ph}" oninput="setTxt('${c.key}',this.value);fitTA(this)" onblur="S.touched['${c.key}']=true;paintCard('${c.key}')" aria-label="${c.title}"${MODE==='view'?' disabled':''}>${esc(v)}</textarea>
+    <div class="row2"><span class="emsg2">${over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req}</span><span class="cnt">${v.length}/${c.limit}</span></div>
+    ${c.key==='email'?EMAIL_EG:''}</div>`;
+}
+function vidHTML(){
+  const on=S.on.veriff;
+  return `<div class="tcard vid ${on?'':'off'}" id="card-vid">
+    <div class="th"><span class="k">${VID.title}</span>
+      <span class="swwrap"><button class="sw ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${VID.title}" onclick="toggle('vid')"${swLocked('vid')?' disabled':''}></button></span></div>
+    <div class="bd"><p class="ds">${VID.desc}</p>${vFieldHTML(VCARDS[0])}<hr class="vdiv">${vFieldHTML(VCARDS[1])}</div></div>`;
+}
+function paintV(){
+  const el=document.getElementById('card-vid'); if(!el) return;
+  const on=S.on.veriff; el.classList.toggle('off',!on);
+  const sw=el.querySelector('.sw'); sw.classList.toggle('on',on); sw.setAttribute('aria-checked',on);
+  VCARDS.forEach(c=>{ const f=document.getElementById('fld-'+c.key), v=S.txt[c.key]||'', over=v.length>c.limit;
+    f.classList.toggle('err', vFieldBad(c)); f.querySelector('.cnt').textContent=v.length+'/'+c.limit;
+    f.querySelector('.emsg2').textContent = over?'Exceeds '+c.limit+' character maximum by '+(v.length-c.limit)+'.':c.req; });
+  gate();
+}
 const ALLC = () => VCARDS.concat(DCARDS);
 function renderCards(){
-  document.getElementById('veriffCards').innerHTML = VCARDS.map(cardHTML).join('');
+  document.getElementById('veriffCards').innerHTML = vidHTML();
   document.getElementById('docCards').innerHTML = DCARDS.map(cardHTML).join('');
   requestAnimationFrame(()=>document.querySelectorAll('textarea[data-grow]').forEach(fitTA));
 }
 function paintCard(key){
+  if(key==='veriff'||key==='email'||key==='vid') return paintV();
   const c=ALLC().find(x=>x.key===key), el=document.getElementById('card-'+key); if(!el) return;
   const on=S.on[key], v=S.txt[key]||'', over=v.length>c.limit, empty=on&&v.trim()===''&&S.touched[key];
   el.classList.toggle('off',!on); el.classList.toggle('err', on&&(over||empty));
@@ -815,7 +865,10 @@ function paintCard(key){
   const sw=el.querySelector('.sw'); sw.classList.toggle('on',on); sw.setAttribute('aria-checked',on);
   gate();
 }
-function toggle(key){ S.on[key]=!S.on[key]; S.touched[key]=false; paintCard(key);
+function toggle(key){
+  if(key==='vid'){ const on=!S.on.veriff; S.on.veriff=S.on.email=on; S.touched.veriff=S.touched.email=false; paintV();
+    if(on) setTimeout(()=>document.querySelector('#fld-veriff textarea').focus(),0); return; }
+  S.on[key]=!S.on[key]; S.touched[key]=false; paintCard(key);
   if(S.on[key]) setTimeout(()=>document.querySelector('#card-'+key+' textarea').focus(),0); }
 /* long text field: grows with the text up to 200px, then scrolls; the corner handle can still drag it taller */
 const TA_MAX=200;
@@ -851,12 +904,11 @@ function stepOk(n){
   return true;
 }
 const MSG = {1:'The identification field and at least 2 address fields must be filled before you can continue.',
-  2:'Fill in the text for every setting that’s turned on, within the character limit.',
   3:'Fill in all background check items, the instructions and all statements before you can continue.'};
 function gate(){
   const n=S.step, ok=MODE==='view'||stepOk(n);
   document.getElementById('nextBtn').disabled=!ok;
-  const m=document.getElementById('footMsg'); m.textContent=MSG[n]||''; m.classList.toggle('hide', ok||n===4);
+  const m=document.getElementById('footMsg'); m.textContent=MSG[n]||''; m.classList.toggle('hide', ok||n===4||!MSG[n]);
 }
 
 /* ===== Navigation ======================================================== */
@@ -883,7 +935,7 @@ function goStep(n){
 function next(){
   if(MODE==='view'){ goStep(S.step+1); return; }
   if(!stepOk(S.step)){ // show what's missing
-    if(S.step===2){ ALLC().forEach(c=>{ S.touched[c.key]=true; paintCard(c.key); }); }
+    if(S.step===2){ ALLC().forEach(c=>{ S.touched[c.key]=true; }); ALLC().forEach(c=>paintCard(c.key)); }
     return;
   }
   goStep(S.step+1);
